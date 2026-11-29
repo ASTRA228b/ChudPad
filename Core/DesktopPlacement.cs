@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Astra
+namespace ChudPad.Core;
+
+public static class DesktopPlacement
+{
+    public const float X = -.12f, Y = -.02f, Distance = .8f;
+    public static float Scale(float halfHeight, float aspect, float panelHeight)
+    {
+        if (float.IsNaN(halfHeight) || float.IsInfinity(halfHeight) || halfHeight <= 0 || float.IsNaN(aspect) || float.IsInfinity(aspect) || aspect <= 0 || float.IsNaN(panelHeight) || float.IsInfinity(panelHeight) || panelHeight <= 0) return .0005f;
+        double horizontal = Math.Max(.01, halfHeight * aspect * .9 - Math.Abs(X)) / (PortraitLayout.Width / 2.0 + PortraitLayout.TabOutset);
+        double vertical = Math.Max(.01, halfHeight * .9 - Math.Abs(Y)) / (panelHeight / 2.0);
+        return (float)Math.Min(.00065, Math.Min(horizontal, vertical));
+    }
+}

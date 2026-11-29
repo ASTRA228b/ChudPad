@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Managed>C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\Gorilla Tag_Data\Managed</Managed>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
+    <Compile Include="..\Companions\CastBridge.cs" Link="CastBridge.cs" />
+    <Reference Include="$(Managed)\Newtonsoft.Json.dll" Private="true" />
+    <Reference Include="$(Managed)\UnityEngine.CoreModule.dll" Private="true" />
+    <None Include="..\Assets\definitions.json" Link="definitions.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

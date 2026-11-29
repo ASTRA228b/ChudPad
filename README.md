@@ -1,0 +1,76 @@
+# ChudPad
+
+Standalone Gorilla Tag utility pad by Astra. Version 0.0.1-beta.1. **Beta: this build has not been tested in-game.** The GitHub release remains a draft.
+
+Companion camera: [ChudCast releases](https://github.com/ASTRA228b/ChudCast/releases).
+
+The interface has two separate panels: a framed icon/navigation dock on the left and a compact main panel, with a visible gap between them. The dock uses original line icons, small captions and selected/pressed feedback; no icon downloads are needed. Each main page uses a short status card and paired utility buttons. Player-selection rows stay full-width, while navigation/tools beneath them share compact rows. Panel height follows the active content/actions. The checker shows three players per page, with full evidence available on selection. Long details scroll with the mouse wheel or Up/Down in VR. The keyboard and camera preview fit the panel, and the desktop fallback uses the same detached dock. The Cast page only displays applicable controls: enabling its link reveals all camera modes and tools. Existing tools, themes, rules and controls remain available.
+
+The inspector/navigation flow was studied in LibrePad's player page and [WhoDis's tab/player interface](https://github.com/ShibaGT/WhoDis/blob/main/WhoDis/Plugin.cs), with [GorillaInfoWatch's screen descriptions](https://github.com/developer9998/GorillaInfoWatch/blob/main/README.md) as an additional reference. The portrait layout is ChudPad's own implementation; no UI bundle or external image downloading was added.
+
+Plugin GUID: `Astra.Mods.ChudPad`.
+
+## Controls
+
+- **O** opens/closes the desktop pad in front of the desktop camera. Click buttons with the mouse.
+- **Y** opens/closes the left-hand VR pad. If the pad is moved to the right hand, use **B**.
+- Point with the opposite hand and press its trigger to use a VR button.
+- Player aiming is available whenever the pad is open. Point at a player with the opposite hand and pull its trigger, or point with the desktop mouse and left-click. Their details open while the pad stays visible; on Checker, selection opens their evidence. No selector button, grip or RMB is required. Release the trigger/click after opening before selecting. Panel clicks cannot select players behind it.
+- Type with your keyboard in an input page or use the fixed VR keyboard. O can be typed normally while editing.
+- Push-to-talk/mute uses **V** or the opposite-hand primary button when that microphone mode is selected.
+
+## Included
+
+- Fixed Home, Lobby, Players, Checker, Audio, Media, Cast and Settings pages.
+- Desktop and VR controls, hand selection, world pinning, visible pressed colors.
+- Native room requests, room favorites, session room history and clipboard room codes.
+- Player cards, native game-reported platform/FPS where available, voice activity, native mute/report controls, voice priority, bookmarks and local notes.
+- Checker Options > Platforms lists players' reported platforms. Game-reported values take priority; a custom-property fallback is labeled advertised/unverified. Missing data stays Unknown. This does not identify an exact headset or verify physical hardware.
+- Deliberate report confirmation; a player/room change cancels the pending report.
+- A data-driven marker checker with explanations, sources, rule revision, local session observations and a copyable summary.
+- 84 exact-property rules covering 72 mod names, a paged player list, deduplicated names and per-player evidence. Checker Options > Known Mods opens the database and its sources; Unmatched Keys shows unclassified property names for the selected player, without logging or uploading them. The indexed matcher is rebuilt only when the definition set changes. Empty, false and null presence values do not count. A marker is advertised, unverified information, not a cheating verdict or a scan of installed software. Community-listed associations remain unverified; unknown or hidden clients may not appear.
+- The same embedded ChudGPT logo used by ChudOS, beside a fixed ChudPad header. The current tab name is not repeated at the top.
+- Microphone selection from the game's device enumerator, mute, push-to-talk/mute, voice volume controls and restoration of changes owned by the pad.
+- Windows media transport controls and a local WAV/OGG soundboard. No helper executable is launched. Rich media title/artwork integration is not included yet.
+- Six built-in themes, restricted JSON theme import/export, local profiles and saved preferences. Layout and typography are fixed.
+- An opt-in camera link and camera-control page. **ChudCast is not included or implemented here.** No camera is spawned by ChudPad.
+- Optional HTTPS signed-definition feed with a pinned RSA public key, size limits and a verified local cache. It makes no startup web request.
+
+## Files
+
+Settings and local data are stored under `BepInEx/config/ChudPad`:
+
+- `settings.json`: functional settings, private room favorites, bookmarks and local player notes.
+- `theme.json`: imported custom theme.
+- `Profiles/`: local settings profiles, excluding player notes, bookmarks and room codes.
+- `Sounds/`: add `.wav` or `.ogg` files here. Up to 64 files; each file must be at most 25 MB.
+- `definitions.signed.json`: optional verified definition cache.
+
+Cloud login, theme galleries, online backups and collaborative casting sessions are not deployed in this build. The signed definition client is available for a future hosted ChudGPT endpoint; it needs a feed URL and pinned public key. Without those, the built-in checker works offline.
+
+The presence marker, marker notifications and camera link start off. Opening ChudPad does not enable ChudOS features. No ChudOS integration or dependency is included in this project.
+
+## Build and test
+
+Requires the installed game's managed assemblies, BepInEx 5, and the .NET SDK. `GameDir` can be overridden on the build command.
+
+```powershell
+dotnet build ChudPad.csproj -c Release
+dotnet run --project Tests/ChudPad.Tests.csproj -c Release
+```
+
+Every build writes `ChudPad.dll` directly into `$(GameDir)\BepInEx\plugins\MO\`, matching ChudOS. The default location is `C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\BepInEx\plugins\MO\ChudPad.dll`. Close the game before rebuilding and only install one copy.
+
+The application uses game-provided Unity, Photon, Newtonsoft and SteamVR assemblies. It has no runtime reference to ChudOS or either reference project.
+
+Automated tests cover the pure data/bridge code; they do not simulate Unity rendering, VR tracking, audio devices, remote players or real camera providers. See `TESTING.md` for the in-game checklist.
+
+## Source
+
+`Libraries/InputLib.cs` and `Libraries/GunLib.cs` are adapted from ChudOS as requested. Desktop opening follows ChudOS's desktop/VR mode switching pattern with O as the desktop key. The pad and mouse aiming share the shoulder-camera lookup, with Camera.main as fallback. The desktop anchor matches ChudOS's base position (-0.12, -0.02, 0.8); the pad scales to keep its separate dock visible. No live ChudOS dependency is required. Source hashes and the exact source revision are recorded in `SOURCE-NOTICES.json`.
+
+The pad, checker engine, fixed interface, data handling and camera connection code were written separately. LibrePad and Casting Should Be Free were behavior references, not runtime dependencies. Public marker names in the starter definitions are attributed in the data.
+
+The available [Sakuraa Linux-port checker source](https://github.com/idiotthemodder/Sakuraa-mod-checker/blob/1836f1b60a0b7690b172a6ae7a52fe5a269b2f68/SakuraaCameraClientStandalone/KnownLists.cs) was studied for known lists, matching and unmatched-property inspection. Its original upstream source was unavailable during this review. ChudPad uses its own implementation and 45 selected exact-property associations from the [community lists](https://github.com/idiotthemodder/sakuraa-lists/tree/fd163df46de1e2aec66674b631485600ee419616). It does not import their cheat/safe classifications, broad wildcards, automatic downloads, or property logging. Every added association retains the pinned list URL in its database entry.
+
+GPL-3.0-only. Not affiliated with Gorilla Tag or Another Axiom.

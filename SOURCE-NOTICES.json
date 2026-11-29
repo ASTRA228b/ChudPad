@@ -1,0 +1,31 @@
+[
+  {
+    "file": "Libraries/InputLib.cs",
+    "origin": "ChudOS fa554968a52a89e5fe798edb0fc29b371909d085",
+    "sourceSha256": "65df5817a39652299134a71f9f0669f79a784f4a0a6c2ce60912472d4c8aa225",
+    "adaptation": "Namespace; nonessential comments shortened."
+  },
+  {
+    "file": "Libraries/GunLib.cs",
+    "origin": "ChudOS fa554968a52a89e5fe798edb0fc29b371909d085",
+    "sourceSha256": "99b98692b3488baced1e324dff1695011b38dec15760807172b0bcd7a2cfad92",
+    "adaptation": "Namespace and standalone settings/GUID bindings; game-provided VRRigCache retained. Explicit desktop input mode and shared shoulder-camera lookup replace XR-only mouse gating and camera scans."
+  },
+  {
+    "file": "Runtime/PadControls.cs and Runtime/WorldPanel.cs",
+    "origin": "Desktop/VR opening pattern in ChudOS Core/Main.cs, fa554968a52a89e5fe798edb0fc29b371909d085",
+    "sourceSha256": "f143bb88e5e0ffff938c9bed9973af81dab436591d288bfa88dea125031d15b4",
+    "adaptation": "Pad-specific O key, canvas and input ownership. DesktopCameraLib and DesktopPlacement follow the shoulder-camera lookup and base local position (-0.12, -0.02, 0.8), with independent canvas fitting. No ChudOS project changes."
+  },
+  {
+    "file": "Assets/ChudGPT.png",
+    "origin": "ChudOS Assets/Icons/ChudGPT.png",
+    "sourceSha256": "4539fda6ce9e90ac3febe9212146ee9b95a7762e43d363b07c76568e14bf2d7d",
+    "adaptation": "Unchanged branding asset."
+  },
+  {
+    "file": "Assets/definitions.json",
+    "origin": "LibrePad Pages/Player.cs modDictionary, 7120e9246417c5483c1b8eea579c6d10a2b17f3e",
+    "adaptation": "Public property-name associations only; independent matcher/UI, no legal/cheating classifications. Historical source-backed markers, not confirmation of current installation."
+  }
+]

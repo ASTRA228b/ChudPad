@@ -1,0 +1,757 @@
+{
+  "Schema": 1,
+  "Revision": "builtin-2026-11-29.1",
+  "Rules": [
+    {
+      "Id": "chudos-holdables-v1",
+      "Client": "ChudOS",
+      "Property": "chudos.holdables.enabled.v1",
+      "Match": "equals",
+      "Value": "true",
+      "Explanation": "This player advertises the ChudOS shared-holdable flag. A marker can be spoofed; it is not proof of installed software or cheating.",
+      "Source": "https://github.com/ASTRA228b/ChudOS/blob/v0.1.7-beta.4/Mods/Holdables/SharedHoldables.cs"
+    },
+    {
+      "Id": "chudpad-v1",
+      "Client": "ChudPad",
+      "Property": "chudpad.version.v1",
+      "Match": "exists",
+      "Explanation": "Opt-in ChudPad presence marker. Advertised information is unverified.",
+      "Source": "ChudPad protocol 1"
+    },
+    {
+      "Id": "gorillashirts-marker",
+      "Client": "GorillaShirts",
+      "Property": "shirtversion",
+      "Match": "exists",
+      "Explanation": "A public shirtversion property is present. This is an advertised marker, not a cheating verdict.",
+      "Source": "Public Photon marker documented in LibrePad Pages/Player.cs at 7120e924"
+    },
+    {
+      "Id": "gorillapronouns-marker",
+      "Client": "GorillaPronouns",
+      "Property": "gpronouns",
+      "Match": "exists",
+      "Explanation": "A public gpronouns property is present. Marker names can be imitated by other clients.",
+      "Source": "Public Photon marker documented in LibrePad Pages/Player.cs at 7120e924"
+    },
+    {
+      "Id": "playermodels-marker",
+      "Client": "PlayerModels",
+      "Property": "pmversion",
+      "Match": "exists",
+      "Explanation": "A public pmversion property is present. Presence alone does not verify the client or its behavior.",
+      "Source": "Public Photon marker documented in LibrePad Pages/Player.cs at 7120e924"
+    },
+    {
+      "Id": "gorillafaces-marker",
+      "Client": "GorillaFaces",
+      "Property": "gfaces",
+      "Match": "exists",
+      "Explanation": "A public gfaces property is present. This result does not classify the player as a cheater.",
+      "Source": "Public Photon marker documented in LibrePad Pages/Player.cs at 7120e924"
+    },
+    {
+      "Id": "public-marker-1",
+      "Client": "Holdable Pad",
+      "Property": "HP_Left",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the HP_Left property associated with Holdable Pad. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-2",
+      "Client": "Grate",
+      "Property": "GrateVersion",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the GrateVersion property associated with Grate. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-3",
+      "Client": "Banana OS",
+      "Property": "BANANAOS",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the BANANAOS property associated with Banana OS. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-4",
+      "Client": "GorillaCraft",
+      "Property": "GC",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the GC property associated with GorillaCraft. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-5",
+      "Client": "GorillaVehicles",
+      "Property": "CarName",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the CarName property associated with GorillaVehicles. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-6",
+      "Client": "MonkePhone",
+      "Property": "MP25",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the MP25 property associated with MonkePhone. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-7",
+      "Client": "MonkePhone",
+      "Property": "monkephone",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the monkephone property associated with MonkePhone. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-8",
+      "Client": "GorillaWatch",
+      "Property": "GorillaWatch",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the GorillaWatch property associated with GorillaWatch. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-9",
+      "Client": "GorillaInfoWatch",
+      "Property": "InfoWatch",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the InfoWatch property associated with GorillaInfoWatch. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-10",
+      "Client": "Banana Phone",
+      "Property": "BananaPhone",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the BananaPhone property associated with Banana Phone. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-11",
+      "Client": "GorillaTrial",
+      "Property": "gtrials",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the gtrials property associated with GorillaTrial. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-12",
+      "Client": "MonkeSmartphone",
+      "Property": "msp",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the msp property associated with MonkeSmartphone. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-13",
+      "Client": "GorillaStats",
+      "Property": "gorillastats",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the gorillastats property associated with GorillaStats. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-14",
+      "Client": "GorillaDrift",
+      "Property": "using gorilladrift",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the using gorilladrift property associated with GorillaDrift. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-15",
+      "Client": "MonkeHavoc",
+      "Property": "monkehavocversion",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the monkehavocversion property associated with MonkeHavoc. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-16",
+      "Client": "TicTacToe",
+      "Property": "tictactoe",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the tictactoe property associated with TicTacToe. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-17",
+      "Client": "Spectape",
+      "Property": "spectapeversion",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the spectapeversion property associated with Spectape. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-18",
+      "Client": "Chained Together",
+      "Property": "chainedtogether",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the chainedtogether property associated with Chained Together. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-19",
+      "Client": "Chained Together",
+      "Property": "ChainedTogetherActive",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the ChainedTogetherActive property associated with Chained Together. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-20",
+      "Client": "Goofy Walk",
+      "Property": "goofywalkversion",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the goofywalkversion property associated with Goofy Walk. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-21",
+      "Client": "Media Pad",
+      "Property": "MediaPad",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the MediaPad property associated with Media Pad. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-22",
+      "Client": "Gorilla Cinema",
+      "Property": "GorillaCinema",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the GorillaCinema property associated with Gorilla Cinema. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-23",
+      "Client": "Custom Skin",
+      "Property": "CSVersion",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the CSVersion property associated with Custom Skin. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-24",
+      "Client": "GorillaShirts Legacy",
+      "Property": "ShirtProperties",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the ShirtProperties property associated with GorillaShirts Legacy. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-25",
+      "Client": "Body Track Old",
+      "Property": "Body Tracking",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the Body Tracking property associated with Body Track Old. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-26",
+      "Client": "Han Body Est",
+      "Property": "Body Estimation",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the Body Estimation property associated with Han Body Est. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-27",
+      "Client": "Body Track",
+      "Property": "Gorilla Track",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the Gorilla Track property associated with Body Track. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-28",
+      "Client": "Genesis",
+      "Property": "genesis",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the genesis property associated with Genesis. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-29",
+      "Client": "Cronos",
+      "Property": "cronos",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the cronos property associated with Cronos. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-30",
+      "Client": "Orbit",
+      "Property": "ORBIT",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the ORBIT property associated with Orbit. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-31",
+      "Client": "Void",
+      "Property": "void_menu_open",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the void_menu_open property associated with Void. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-32",
+      "Client": "Oblivion",
+      "Property": "oblivionuser",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the oblivionuser property associated with Oblivion. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "public-marker-33",
+      "Client": "Asteroid Lite",
+      "Property": "asteroidlite",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "The player publishes the asteroidlite property associated with Asteroid Lite. This identifies a reported network marker; it can be imitated and does not verify installation or cheating.",
+      "Source": "LibrePad Pages/Player.cs modDictionary at 7120e9246417c5483c1b8eea579c6d10a2b17f3e"
+    },
+    {
+      "Id": "sakura-list-1",
+      "Client": "Bark",
+      "Property": "barkversion",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-2",
+      "Client": "Bark",
+      "Property": "BarkPlayerSize",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-3",
+      "Client": "Competitive++",
+      "Property": "competitiveplusplus",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-4",
+      "Client": "GorillaChatbox",
+      "Property": "gorillachatbox",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-5",
+      "Client": "GorillaPlayerIDDisplay",
+      "Property": "gorillaplayeriddisplay",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-6",
+      "Client": "GorillaTorsoEstimator",
+      "Property": "gorillatorsoestimator",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-7",
+      "Client": "GorillaPhysics",
+      "Property": "gphysversion",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-8",
+      "Client": "Leg Mod",
+      "Property": "haslegmod",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-9",
+      "Client": "GorillaInfoWatch",
+      "Property": "infowatchversion",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-10",
+      "Client": "Nametags++",
+      "Property": "nametagsplusplus",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-11",
+      "Client": "BetterNametags",
+      "Property": "BetterNametagsFO",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-12",
+      "Client": "BetterNametags",
+      "Property": "BetterNametagsPC",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-13",
+      "Client": "BetterNametags",
+      "Property": "BetterNametagsPR",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-14",
+      "Client": "BetterNametags",
+      "Property": "BetterNametagsCN",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-15",
+      "Client": "PineappleTerminal",
+      "Property": "pineappleterminal",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-16",
+      "Client": "SimpleBoards",
+      "Property": "simpleboardsversion",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-17",
+      "Client": "GorillaShirts",
+      "Property": "gorillashirtsfeb26",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-18",
+      "Client": "GorillaShirts",
+      "Property": "gorillashirts",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-19",
+      "Client": "ProfilePictures",
+      "Property": "profilepictures",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-20",
+      "Client": "GorillaMediaDisplay",
+      "Property": "github.com/zlothy29iq/gorillamediadisplay",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-21",
+      "Client": "MonkeClick",
+      "Property": "github.com/zlothy29iq/monkeclick",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-22",
+      "Client": "MonkeRealism",
+      "Property": "github.com/zlothy29iq/monkerealism",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-23",
+      "Client": "RoomUtils",
+      "Property": "github.com/zlothy29iq/roomutils-iw",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-24",
+      "Client": "TooMuchInfo",
+      "Property": "github.com/zlothy29iq/toomuchinfo",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-25",
+      "Client": "FortniteEmoteWheel",
+      "Property": "github.com/DeezVrOfficial/FortniteEmoteWheel",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/mods.txt"
+    },
+    {
+      "Id": "sakura-list-26",
+      "Client": "Control",
+      "Property": "control",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-27",
+      "Client": "Control Free",
+      "Property": "controlfree",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-28",
+      "Client": "Elixir",
+      "Property": "elixir",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-29",
+      "Client": "Elux",
+      "Property": "elux",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-30",
+      "Client": "Euphoric",
+      "Property": "euphoric",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-31",
+      "Client": "EveWatch",
+      "Property": "evewatch",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-32",
+      "Client": "Eyerock Reborn",
+      "Property": "eyerock reborn",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-33",
+      "Client": "Flux",
+      "Property": "flux",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-34",
+      "Client": "Hidden Menu",
+      "Property": "hidden menu",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-35",
+      "Client": "Chqser",
+      "Property": "https://chqser.lol/",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-36",
+      "Client": "Chqser",
+      "Property": "https://chqser.lol",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-37",
+      "Client": "Obsidian",
+      "Property": "obsidianmc",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-38",
+      "Client": "Orbit",
+      "Property": "orbit",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-39",
+      "Client": "Phantom",
+      "Property": "phantom",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-40",
+      "Client": "Seralyth",
+      "Property": "Seralyth",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-41",
+      "Client": "Seralyth Remake",
+      "Property": "seralyth networkmenu",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-42",
+      "Client": "Sentinel",
+      "Property": "sentinel",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-43",
+      "Client": "Vanta",
+      "Property": "vantamenu",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-44",
+      "Client": "WalkSimulator",
+      "Property": "Walksim",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    },
+    {
+      "Id": "sakura-list-45",
+      "Client": "WalkSimulator",
+      "Property": "WalkSimulator",
+      "Match": "exists",
+      "Value": "",
+      "Explanation": "Community-listed property association from the Sakuraa Linux-port lists. Installation and behavior are unverified; the marker can be spoofed. No cheating verdict is inferred.",
+      "Source": "https://github.com/idiotthemodder/sakuraa-lists/blob/fd163df46de1e2aec66674b631485600ee419616/cheats.txt"
+    }
+  ]
+}
