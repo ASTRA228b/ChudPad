@@ -2,6 +2,12 @@
 
 This beta has not been tested in-game. The automated checker/input/geometry/bridge checks do not validate native rendering or remote-player behavior.
 
+Hosted services: the signed production feed was verified and account/device approval was tested. Live tests passed profile roundtrips/conflicts, forbidden profile fields, host session defaults, invite reuse rejection, command idempotency/coalescing/acknowledgement, forbidden commands, closed/unknown session rejection and token revocation. Temporary records were cleaned up. Cross-account viewer/director tests require a second account; no claim of those tests is made.
+
+New input/capture checks: open both desktop menus and verify topmost UI consumes clicks. Open ChudCast Menu View; each side should fit, track page changes and route clicks to the right plugin. Test a single available menu, neither menu open, floating-window controls, preview letterboxing, small/ultrawide windows, map changes and unloading any companion. Normal hand/desktop menu placement must remain unchanged. Check cursor restoration when closing menus, holding RMB and switching camera modes. No layer changes or capture callbacks should remain after Stop/unload.
+
+Cloud profile checks in-game: sign in, approve only your own displayed code, load before overwriting an existing Default profile, verify volumes/hand/theme selection and sign out/restart. No notes, bookmarks, room codes or microphone names should be uploaded. The token must remain in memory only. Opening the pad makes one bounded signed-feed request; failures retain the offline database.
+
 Known database: browse all pages and entry details, copy sources, return to the same list page, and inspect unmatched keys for players with and without markers. Verify false/empty presence markers disappear, aliases count once, unknown keys never become named detections, property changes update after a refresh, definition updates rebuild the index, and room changes clear session observations. No unmatched metadata should be written to disk or uploaded.
 
 Platforms: check pagination, missing rigs, native platform reporting, absent/unknown native data and advertised fallbacks. Verify the source label is visible, native data wins when the sources disagree, missing data remains Unknown, and no exact headset is inferred.

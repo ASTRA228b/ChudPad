@@ -9,7 +9,7 @@ namespace ChudPad;
 public sealed class Plugin : BaseUnityPlugin
 {
     public const string Id = "Astra.Mods.ChudPad";
-    internal const string Build = "0.0.1-beta.1";
+    internal const string Build = "0.0.1-beta.2";
     private PadController? pad;
 
     private void Awake()

@@ -14,6 +14,8 @@ internal sealed class DefinitionFeed : IDisposable
     internal bool Busy;
     private UnityWebRequest? request;
     private float lastRequest = -1000;
+    private static string FeedUrl(PadSettings settings) => settings.DefinitionsUrl.Length == 0 ? HostedDefinitions.Url : settings.DefinitionsUrl;
+    private static string FeedKey(PadSettings settings) => settings.DefinitionsPublicKey.Length == 0 ? HostedDefinitions.PublicKey : settings.DefinitionsPublicKey;
 
     internal void Load(PadSettings settings)
     {
@@ -25,7 +27,7 @@ internal sealed class DefinitionFeed : IDisposable
         try
         {
             var cached = PadFiles.Read<SignedDefinitionEnvelope>("definitions.signed.json", 360000);
-            string? payload = SignedDefinitions.Verify(cached, settings.DefinitionsPublicKey);
+            string? payload = SignedDefinitions.Verify(cached, FeedKey(settings));
             var document = payload == null ? null : PadFiles.Parse<DefinitionSet>(payload);
             if (document?.Valid() == true) { Current = document; Status = "Verified cached definitions"; }
         }
@@ -35,7 +37,7 @@ internal sealed class DefinitionFeed : IDisposable
     internal IEnumerator Refresh(PadSettings settings, Action done)
     {
         if (Busy) yield break;
-        if (!Uri.TryCreate(settings.DefinitionsUrl, UriKind.Absolute, out Uri? endpoint) || endpoint.Scheme != "https" || endpoint.UserInfo.Length > 0 || settings.DefinitionsPublicKey.Length == 0)
+        if (!Uri.TryCreate(FeedUrl(settings), UriKind.Absolute, out Uri? endpoint) || endpoint.Scheme != "https" || endpoint.UserInfo.Length > 0 || FeedKey(settings).Length == 0)
         { Status = "Cloud definitions need a hosted HTTPS feed and pinned public key. Built-in checks remain available."; done(); yield break; }
         if (UnityEngine.Time.unscaledTime - lastRequest < 60) { Status = "Please wait a minute before refreshing again."; done(); yield break; }
         lastRequest = UnityEngine.Time.unscaledTime;
@@ -56,7 +58,7 @@ internal sealed class DefinitionFeed : IDisposable
             try
             {
                 var envelope = PadFiles.Parse<SignedDefinitionEnvelope>(payload.Buffer.Text(), 360000);
-                string? text = SignedDefinitions.Verify(envelope, settings.DefinitionsPublicKey);
+                string? text = SignedDefinitions.Verify(envelope, FeedKey(settings));
                 var document = text == null ? null : PadFiles.Parse<DefinitionSet>(text);
                 if (document?.Valid() != true) { Status = "Rejected invalid or unsigned definitions. Keeping current definitions."; yield break; }
                 PadFiles.Write("definitions.signed.json", envelope!);

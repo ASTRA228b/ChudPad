@@ -6,7 +6,7 @@ using ChudPad.Core;
 
 namespace ChudPad.Companions;
 
-public enum CameraAction { Activate, Stop, FirstPerson, Chase, Front, Orbit, Free, Handheld, Stationary, Overhead, PreviousPlayer, NextPlayer, LockTarget, Reset, Take, SaveShot, RecallShot, SetFov, SetDistance, SetHeight, SetSmoothing, AutoDirector, Overlay }
+public enum CameraAction { Activate, Stop, FirstPerson, Chase, Front, Orbit, Free, Handheld, Stationary, Overhead, PreviousPlayer, NextPlayer, LockTarget, Reset, Take, SaveShot, RecallShot, SetFov, SetDistance, SetHeight, SetSmoothing, AutoDirector, Overlay, Menus }
 
 public sealed class CastStatus
 {

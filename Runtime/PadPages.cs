@@ -182,15 +182,23 @@ internal sealed partial class PadController
             view.Add("Smoothing +", "camera:SetSmoothing:" + Math.Min(1, camera.Smoothing + .1f).ToString(System.Globalization.CultureInfo.InvariantCulture), ready);
             view.Add("Stationary", "camera:Stationary", ready); view.Add("Overhead", "camera:Overhead", ready);
         }
-        else
+        else if (castSection == 2)
         {
             view.Add("Previous Player", "camera:PreviousPlayer", ready); view.Add("Next Player", "camera:NextPlayer", ready); view.Add("Take Shot", "camera:Take", ready);
             view.Add("Save Shot", "camera:SaveShot", ready); view.Add("Reset Camera", "camera:Reset", ready); view.Add("Stop Camera", "camera:Stop", ready);
         }
+        else { view.Add("Menu View", "camera:Menus", ready); view.Add("Casting Website", "cast-cloud"); }
     }
 
     private void SettingsView(PadView view)
     {
+        if (section == "cloud-account")
+        {
+            view.Text = cloud.Status + (cloud.Code.Length == 0 ? "" : "\nCode: " + cloud.Code);
+            view.Add("Sign In", "cloud-signin", !cloud.Busy && !cloud.SigningIn); view.Add("Sign Out", "cloud-signout");
+            view.Add("Load Cloud Profile", "cloud-load", cloud.SignedIn && !cloud.Busy); view.Add("Save Cloud Profile", "cloud-save", cloud.SignedIn && !cloud.Busy);
+            view.Add("Copy Code", "cloud-code", cloud.Code.Length > 0); view.Add("Back", "cloud"); return;
+        }
         if (section == "themes")
         {
             view.Text = Theme.Name + (custom != null ? "\nCustom theme saved" : "");
@@ -200,7 +208,7 @@ internal sealed partial class PadController
         {
             view.Text = "Definition feed\n" + Feed.Status + "\nRevision: " + Feed.Current.Revision + "\nRules: " + Feed.Current.Rules.Count + "\nFeed: " + (Settings.DefinitionsUrl.Length == 0 ? "Not configured" : PadSettings.Trim(Settings.DefinitionsUrl, 120)) +
                         "\nPublic key: " + (Settings.DefinitionsPublicKey.Length == 0 ? "Not set" : "Saved") + "\nNo player data uploaded.";
-            view.Add("HTTPS Feed URL", "feed-url"); view.Add("Pinned Public Key", "feed-key"); view.Add("Refresh Signed Feed", "feed-refresh", !Feed.Busy); view.Add("Back", "back"); return;
+            view.Add("HTTPS Feed URL", "feed-url"); view.Add("Pinned Public Key", "feed-key"); view.Add("Refresh Signed Feed", "feed-refresh", !Feed.Busy); view.Add("Cloud Account", "cloud-account"); view.Add("Back", "back"); return;
         }
         if (section == "profiles")
         {

@@ -12,6 +12,7 @@ internal sealed partial class PadController
     private readonly Core.SelectionGate selectionGate = new();
     private bool checkerGun;
     private Keyboard? typingKeyboard;
+    private bool checkedHostedFeed;
 
     private void SwitchPad(bool desktopMode)
     {
@@ -19,13 +20,15 @@ internal sealed partial class PadController
         DesktopMode = desktopMode;
         selectionGate.Reset(); checkerGun = false; gunTarget = null; GunLib.SetDesktop(desktopMode);
         if (Visible) nextRefresh = nextView = 0; else GunLib.Hide();
+        if (Visible && !checkedHostedFeed) { checkedHostedFeed = true; StartCoroutine(Feed.Refresh(Settings, () => { nextRefresh = nextView = 0; })); }
     }
 
     private void UpdatePlayerGun()
     {
-        if (!Visible || !Ready || !Application.isFocused || Edit.Length > 0) { selectionGate.Reset(); if (GunLib.Enabled) GunLib.Hide(); return; }
+        if (!Visible || !Ready || !Application.isFocused || Edit.Length > 0 || Companions.PadBridge.DesktopCaptured) { selectionGate.Reset(); if (GunLib.Enabled) GunLib.Hide(); return; }
         GunLib.SetDesktop(DesktopMode);
         bool blocked = world?.PointerOverPanel == true || DesktopPointerOverPanel();
+        if (DesktopMode && Mouse.current != null) { var mouse = Mouse.current.position.ReadValue(); blocked |= AstraCompanions.DesktopPointer.Blocked(50, new Vector2(mouse.x, Screen.height - mouse.y)); }
         bool select = selectionGate.Tick(GunLib.SelectPressed, blocked);
         if (blocked) { if (GunLib.Enabled) GunLib.Hide(); return; }
         gunTarget = null;

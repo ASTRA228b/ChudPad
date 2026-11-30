@@ -311,7 +311,8 @@ internal sealed class WorldPanel : IDisposable
             desktopPose = true;
             root.transform.SetPositionAndRotation(desktopCamera.transform.TransformPoint(new Vector3(DesktopPlacement.X, DesktopPlacement.Y, DesktopPlacement.Distance)), desktopCamera.transform.rotation);
             aimRay = desktopCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-            select = Application.isFocused && Mouse.current.leftButton.wasPressedThisFrame;
+            var mouse = Mouse.current.position.ReadValue();
+            select = !Companions.PadBridge.DesktopCaptured && !AstraCompanions.DesktopPointer.Blocked(50, new Vector2(mouse.x, Screen.height - mouse.y)) && Application.isFocused && Mouse.current.leftButton.wasPressedThisFrame;
             line.enabled = false;
         }
         else
@@ -374,6 +375,29 @@ internal sealed class WorldPanel : IDisposable
             return null;
         }
         return Find(nav) ?? Find(actions) ?? Find(contentButtons) ?? (keys.activeSelf ? Find(keyboard) : null);
+    }
+    internal bool DesktopPress(Ray ray)
+    {
+        if (!Displayed || !Application.isFocused || Time.unscaledTime < nextClick) return false;
+        var plane = new Plane(root.transform.forward, root.transform.position);
+        if (!plane.Raycast(ray, out float distance) || distance <= 0 || distance > 5) return false;
+        var button = Pick(ray.GetPoint(distance));
+        if (button == null) return false;
+        nextClick = Time.unscaledTime + .18f;
+        button.Press?.Invoke(); pressed = button;
+        button.Image!.color = button.Active; releaseAt = Time.unscaledTime + .16f;
+        return true;
+    }
+    internal bool ContainsScreenPoint(Vector2 point)
+    {
+        if (!Displayed || !owner.DesktopMode) return false;
+        var camera = DesktopCameraLib.Get(); if (camera == null) return false;
+        var ray = camera.ScreenPointToRay(new Vector2(point.x, Screen.height - point.y));
+        var plane = new Plane(root.transform.forward, root.transform.position);
+        if (!plane.Raycast(ray, out float distance) || distance <= 0 || distance > 5) return false;
+        var local = root.transform.InverseTransformPoint(ray.GetPoint(distance)); var rect = root.GetComponent<RectTransform>().rect;
+        var rail = PortraitLayout.Sidebar;
+        return rect.Contains(local) || new Rect(rail.X - 2, rail.Y - 2, rail.Width + 4, rail.Height + 4).Contains(new Vector2(local.x - rect.xMin, rect.yMax - local.y));
     }
     public void Dispose()
     {

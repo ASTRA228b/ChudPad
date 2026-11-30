@@ -64,6 +64,8 @@ internal sealed partial class PadController : MonoBehaviour
         Media.Reload();
         GunLib.SetHand(Settings.Hand == PadHand.Right);
         world = new(this);
+        PadBridge.Press = ray => world?.DesktopPress(ray) == true;
+        AstraCompanions.DesktopPointer.Register("ChudPad", 50, point => Visible && DesktopMode && (world?.ContainsScreenPoint(point) == true || DesktopPointerOverPanel()));
         RefreshView();
     }
 
@@ -81,6 +83,7 @@ internal sealed partial class PadController : MonoBehaviour
         if (Input.DesktopToggle) SwitchPad(true);
         if (Input.VrToggle) SwitchPad(false);
         HandleTyping();
+        AstraCompanions.DesktopCursor.Tick(Visible && DesktopMode);
         if (Ready)
         {
             Audio.Tick(Settings, Input.Ptt, Players.Cards);
@@ -205,6 +208,12 @@ internal sealed partial class PadController : MonoBehaviour
             case "database-copy": GUIUtility.systemCopyBuffer = DatabaseText(); Toast("Copied database entry."); break;
             case "unmatched": section = "unmatched"; break;
             case "platforms": Page = PadPage.Checker; section = "platforms"; listPage = 0; break;
+            case "cloud-account": section = "cloud-account"; break;
+            case "cloud-signin": StartCoroutine(cloud.SignIn()); break;
+            case "cloud-signout": cloud.SignOut(); cloudVersion = 0; break;
+            case "cloud-save": CloudProfile(true); break;
+            case "cloud-load": CloudProfile(false); break;
+            case "cloud-code": GUIUtility.systemCopyBuffer = cloud.Code; break;
             case "checker-gun": section = ""; StartPlayerGun(true); break;
             case "history": section = section == "history" ? "" : "history"; break;
             case "copy-check": GUIUtility.systemCopyBuffer = CheckSummary(); Toast("Copied the evidence summary."); break;
@@ -229,7 +238,8 @@ internal sealed partial class PadController : MonoBehaviour
             case "sound-reload": Media.Reload(); Toast("Local sounds reloaded."); break;
             case "sound-volume": Settings.SoundVolume = Mathf.Repeat(Settings.SoundVolume + .15f, 1.05f); Save(); break;
             case "cast-link": Settings.CameraIntegration = !Settings.CameraIntegration; Save(); break;
-            case "cast-more": castSection = (castSection + 1) % 3; break;
+            case "cast-more": castSection = (castSection + 1) % 4; break;
+            case "cast-cloud": Application.OpenURL(AstraCompanions.CompanionCloud.Site + "/companions"); break;
             case "hand": Settings.Hand = Settings.Hand == PadHand.Left ? PadHand.Right : PadHand.Left; Settings.PinToWorld = false; GunLib.SetHand(Settings.Hand == PadHand.Right); Save(); break;
             case "pin": Settings.PinToWorld = !Settings.PinToWorld; Save(); break;
             case "announce": Settings.AnnounceClients = !Settings.AnnounceClients; Save(); break;
@@ -346,6 +356,9 @@ internal sealed partial class PadController : MonoBehaviour
 
     private void OnDestroy()
     {
+        AstraCompanions.DesktopPointer.Remove("ChudPad");
+        AstraCompanions.DesktopCursor.Tick(false);
+        cloud.Dispose(); PadBridge.Press = null; PadBridge.SetDesktopCapture(false);
         StopAllCoroutines(); BindTyping(null); GunLib.Cleanup();
         if (Settings.SharePresence && PhotonNetwork.InRoom && PhotonNetwork.LocalPlayer != null)
             PhotonNetwork.LocalPlayer.SetCustomProperties(new ExitGames.Client.Photon.Hashtable { ["chudpad.version.v1"] = null });

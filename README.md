@@ -1,6 +1,6 @@
 # ChudPad
 
-Standalone Gorilla Tag utility pad by Astra. Version 0.0.1-beta.1. **Beta: this build has not been tested in-game.** The GitHub release remains a draft.
+Standalone Gorilla Tag utility pad by Astra. Version 0.0.1-beta.2. **Public beta: this build has not been tested in-game.**
 
 Companion camera: [ChudCast releases](https://github.com/ASTRA228b/ChudCast/releases).
 
@@ -34,7 +34,7 @@ Plugin GUID: `Astra.Mods.ChudPad`.
 - Windows media transport controls and a local WAV/OGG soundboard. No helper executable is launched. Rich media title/artwork integration is not included yet.
 - Six built-in themes, restricted JSON theme import/export, local profiles and saved preferences. Layout and typography are fixed.
 - An opt-in camera link and camera-control page. **ChudCast is not included or implemented here.** No camera is spawned by ChudPad.
-- Optional HTTPS signed-definition feed with a pinned RSA public key, size limits and a verified local cache. It makes no startup web request.
+- Optional HTTPS signed-definition feed with a pinned RSA public key, size limits and a verified local cache. It checks the hosted signed database once when the pad is first opened; refresh remains available manually. Service failure keeps the offline set.
 
 ## Files
 
@@ -46,9 +46,9 @@ Settings and local data are stored under `BepInEx/config/ChudPad`:
 - `Sounds/`: add `.wav` or `.ogg` files here. Up to 64 files; each file must be at most 25 MB.
 - `definitions.signed.json`: optional verified definition cache.
 
-Cloud login, theme galleries, online backups and collaborative casting sessions are not deployed in this build. The signed definition client is available for a future hosted ChudGPT endpoint; it needs a feed URL and pinned public key. Without those, the built-in checker works offline.
+Settings > Cloud Feed > Cloud Account opens browser sign-in and a cloud settings profile. Enter the displayed code on the companion site and approve it. One-hour plugin access stays in memory; no password or service key is stored in the plugin. Cloud profiles contain only allowlisted settings and theme selection. Notes, bookmarks, room codes, microphone names and presence/camera opt-ins stay local.
 
-The presence marker, marker notifications and camera link start off. Opening ChudPad does not enable ChudOS features. No ChudOS integration or dependency is included in this project.
+ChudCast's Menu View can frame ChudPad alongside ChudOS when available, and route mouse clicks to the correct menu. Normal hand/desktop placement stays unchanged. Presence, marker notices and the optional camera link still start off.
 
 ## Build and test
 
