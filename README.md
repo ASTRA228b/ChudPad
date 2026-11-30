@@ -1,6 +1,6 @@
 # ChudPad
 
-Standalone Gorilla Tag utility pad by Astra. Version 0.0.1-beta.2. **Public beta: this build has not been tested in-game.**
+Standalone Gorilla Tag utility pad by Astra. Version 0.0.1-beta.3. **Public beta: this build has not been tested in-game.**
 
 Companion camera: [ChudCast releases](https://github.com/ASTRA228b/ChudCast/releases).
 
@@ -14,8 +14,8 @@ Plugin GUID: `Astra.Mods.ChudPad`.
 
 - **O** opens/closes the desktop pad in front of the desktop camera. Click buttons with the mouse.
 - **Y** opens/closes the left-hand VR pad. If the pad is moved to the right hand, use **B**.
-- Point with the opposite hand and press its trigger to use a VR button.
-- Player aiming is available whenever the pad is open. Point at a player with the opposite hand and pull its trigger, or point with the desktop mouse and left-click. Their details open while the pad stays visible; on Checker, selection opens their evidence. No selector button, grip or RMB is required. Release the trigger/click after opening before selecting. Panel clicks cannot select players behind it.
+- The VR pad uses Align to Palm: it aligns when opened and then follows wrist rotation. Touch buttons with the opposite-hand finger pointer; no trigger is needed for menu buttons. Move the pointer away before touching again. Pin To World remains optional.
+- Player aiming is available whenever the pad is open. Point at a player with the opposite hand and pull its trigger, or point with the desktop mouse and left-click. The selection ray runs only while selecting, separate from the finger menu pointer. Their details open while the pad stays visible; on Checker, selection opens their evidence. No selector button, grip or RMB is required. Release the trigger/click after opening before selecting. Panel clicks cannot select players behind it.
 - Type with your keyboard in an input page or use the fixed VR keyboard. O can be typed normally while editing.
 - Push-to-talk/mute uses **V** or the opposite-hand primary button when that microphone mode is selected.
 
@@ -74,3 +74,5 @@ The pad, checker engine, fixed interface, data handling and camera connection co
 The available [Sakuraa Linux-port checker source](https://github.com/idiotthemodder/Sakuraa-mod-checker/blob/1836f1b60a0b7690b172a6ae7a52fe5a269b2f68/SakuraaCameraClientStandalone/KnownLists.cs) was studied for known lists, matching and unmatched-property inspection. Its original upstream source was unavailable during this review. ChudPad uses its own implementation and 45 selected exact-property associations from the [community lists](https://github.com/idiotthemodder/sakuraa-lists/tree/fd163df46de1e2aec66674b631485600ee419616). It does not import their cheat/safe classifications, broad wildcards, automatic downloads, or property logging. Every added association retains the pinned list URL in its database entry.
 
 GPL-3.0-only. Not affiliated with Gorilla Tag or Another Axiom.
+
+Beta.3 join-zone investigation: menu/selection pointers are collider-free meshes, and idle selection rays are disabled. Settings > Diagnostics > Check Join Zones reads active join-zone counts, native join-block state and player collider state; it does not change them. The reported room/map join issue has not yet been reproduced or confirmed fixed in-game. No game trigger is forced on and no join restriction is bypassed.

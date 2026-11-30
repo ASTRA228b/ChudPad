@@ -219,7 +219,8 @@ internal sealed partial class PadController
         {
             view.Text = "ChudPad " + Plugin.Build + "\nGame ready: " + Ready + "\nData: " + PadFiles.Root + "\nCamera protocol: " + CastBridge.Protocol +
                         "\nCamera provider: " + CastBridge.Available + "\nDefinition rules: " + Feed.Current.Rules.Count + "\n\nRecent notices\n" + string.Join("\n", notices.Reverse().Take(4));
-            view.Add("Refresh", "refresh"); view.Add("Reset Settings...", "request-reset"); view.Add("Back", "back"); return;
+            if (joinZoneStatus.Length > 0) view.Text += "\n\n" + joinZoneStatus;
+            view.Add("Check Join Zones", "join-zones"); view.Add("Refresh", "refresh"); view.Add("Reset Settings...", "request-reset"); view.Add("Back", "back"); return;
         }
         if (section == "reset")
         {

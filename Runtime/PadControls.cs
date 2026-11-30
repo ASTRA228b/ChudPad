@@ -31,6 +31,7 @@ internal sealed partial class PadController
         if (DesktopMode && Mouse.current != null) { var mouse = Mouse.current.position.ReadValue(); blocked |= AstraCompanions.DesktopPointer.Blocked(50, new Vector2(mouse.x, Screen.height - mouse.y)); }
         bool select = selectionGate.Tick(GunLib.SelectPressed, blocked);
         if (blocked) { if (GunLib.Enabled) GunLib.Hide(); return; }
+        if (!GunLib.SelectPressed) { if (GunLib.Enabled) GunLib.Hide(); return; }
         gunTarget = null;
         if (GunLib.UpdateRigGun(GunLib.AimHand, true, select, ref gunTarget) && gunTarget != null)
         {

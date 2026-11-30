@@ -329,17 +329,15 @@ public static class GunLib
 
         Line.endColor = Color.white;
 
-        Pointer = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        Pointer = new GameObject(Plugin.Id + ".GunPointer", typeof(MeshFilter), typeof(MeshRenderer));
+        Pointer.GetComponent<MeshFilter>().sharedMesh = PointerMesh.Sphere;
+        Pointer.GetComponent<Renderer>().sharedMaterial = Line.sharedMaterial;
 
         Pointer.name = Plugin.Id + ".GunPointer";
 
         Pointer.layer = 2;
 
         Pointer.transform.localScale = Vector3.one * 0.035f;
-
-        Collider collider = Pointer.GetComponent<Collider>();
-
-        if (collider != null) { collider.enabled = false; UnityEngine.Object.Destroy(collider); }
 
     }
 

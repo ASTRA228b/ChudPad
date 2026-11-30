@@ -37,6 +37,7 @@ internal sealed partial class PadController : MonoBehaviour
     private int microphoneIndex;
     private int databaseEntry;
     private bool playerDetails;
+    private string joinZoneStatus = "";
     private string roomCode = "", profileName = "Default";
     private readonly Queue<string> roomHistory = new();
     private readonly Queue<string> notices = new();
@@ -214,6 +215,7 @@ internal sealed partial class PadController : MonoBehaviour
             case "cloud-save": CloudProfile(true); break;
             case "cloud-load": CloudProfile(false); break;
             case "cloud-code": GUIUtility.systemCopyBuffer = cloud.Code; break;
+            case "join-zones": joinZoneStatus = JoinZoneStatus.Read(); log.LogInfo("Join-zone check: " + joinZoneStatus.Replace("\n", "; ")); break;
             case "checker-gun": section = ""; StartPlayerGun(true); break;
             case "history": section = section == "history" ? "" : "history"; break;
             case "copy-check": GUIUtility.systemCopyBuffer = CheckSummary(); Toast("Copied the evidence summary."); break;
@@ -365,5 +367,6 @@ internal sealed partial class PadController : MonoBehaviour
         Feed.Dispose(); Audio.Dispose(); Media.Dispose(); world?.Dispose(); DisposeGui();
         if (logo != null) Destroy(logo);
         DisposeTabTextures();
+        PointerMesh.Clear();
     }
 }

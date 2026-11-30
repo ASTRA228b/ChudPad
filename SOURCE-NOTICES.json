@@ -27,5 +27,10 @@
     "file": "Assets/definitions.json",
     "origin": "LibrePad Pages/Player.cs modDictionary, 7120e9246417c5483c1b8eea579c6d10a2b17f3e",
     "adaptation": "Public property-name associations only; independent matcher/UI, no legal/cheating classifications. Historical source-backed markers, not confirmation of current installation."
+  },
+  {
+    "file": "Runtime/WorldPanel.cs",
+    "origin": "ChudOS Core/Main.cs AlignToPalm/CreateReferences at 747662eb166ee9f07fa256a9f43a46c99f08a697",
+    "adaptation": "Palm alignment math and the local (0,-0.1,0) finger pointer offset; independent canvas placement and collider-free contact testing."
   }
 ]

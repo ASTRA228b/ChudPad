@@ -43,7 +43,10 @@ internal sealed class WorldPanel : IDisposable
     private readonly List<PadTouch> keyboard = new();
     private readonly GameObject keys;
     private readonly GameObject pointer;
-    private readonly LineRenderer line;
+    private readonly FingerPressGate fingerPress = new();
+    private Transform? palmHand;
+    private Quaternion palmRotation = Quaternion.identity;
+    private Vector3 palmOffset;
     private Material? pointerMaterial;
     private Texture2D? gradient;
     private PadTouch? pressed;
@@ -136,12 +139,12 @@ internal sealed class WorldPanel : IDisposable
             keyLabel.fontSize = 16; keyboard.Add(keyButton);
         }
         keyboard.Add(Button("Back", keys.transform, 8 * 44, 4 * 44, 82, 38, () => owner.Handle("backspace"), out _));
-        pointer = new GameObject("ChudPad Pointer");
+        pointer = new GameObject("ChudPad Finger Pointer", typeof(MeshFilter), typeof(MeshRenderer));
+        pointer.GetComponent<MeshFilter>().sharedMesh = PointerMesh.Sphere;
+        pointer.name = "ChudPad Finger Pointer"; pointer.layer = 2;
         Object.DontDestroyOnLoad(pointer);
-        line = pointer.AddComponent<LineRenderer>();
-        Shader shader = Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
-        pointerMaterial = new Material(shader); line.sharedMaterial = pointerMaterial;
-        line.positionCount = 2; line.startWidth = .002f; line.endWidth = .001f; line.useWorldSpace = true;
+        Shader shader = Shader.Find("Unlit/Color") ?? Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
+        pointerMaterial = new Material(shader); pointer.GetComponent<Renderer>().sharedMaterial = pointerMaterial;
         foreach (Transform child in root.GetComponentsInChildren<Transform>(true)) child.gameObject.layer = 2;
         notice = new GameObject("ChudPad Notice", typeof(RectTransform), typeof(Canvas));
         Object.DontDestroyOnLoad(notice);
@@ -204,7 +207,7 @@ internal sealed class WorldPanel : IDisposable
             if (touch.Image != null) touch.Image.color = touch.Normal;
         }
         foreach (var tab in nav) tab.Normal = Parse(theme.Background);
-        line.startColor = line.endColor = Parse(theme.Accent);
+        if (pointerMaterial != null) pointerMaterial.color = Parse(theme.Accent);
     }
 
     internal void RefreshPanel(PadView view)
@@ -246,6 +249,7 @@ internal sealed class WorldPanel : IDisposable
         bool scrolling = !editing && bodyLimit > 1;
         float extent = editing ? 308 : hasPreview ? 266 : bodyVisibleHeight;
         panelHeight = PortraitLayout.PanelHeight(PortraitLayout.Rows(view.Actions.Count, view.ListActions), extent, scrolling);
+        if (!owner.DesktopMode) panelHeight = PortraitLayout.Height;
         root.GetComponent<RectTransform>().sizeDelta = new Vector2(PortraitLayout.Width, panelHeight);
         background.rectTransform.sizeDelta = new Vector2(PortraitLayout.Width, panelHeight);
         panelEdge.rectTransform.sizeDelta = new Vector2(PortraitLayout.Width + 4, panelHeight + 4);
@@ -296,9 +300,13 @@ internal sealed class WorldPanel : IDisposable
             noticeText.text = PadSettings.Trim(owner.Notice, 150);
         }
         visible = visible && tagger != null && head != null && left != null && right != null;
+        bool opened = visible && !root.activeSelf;
         if (root.activeSelf != visible) root.SetActive(visible);
-        if (pointer.activeSelf != visible) pointer.SetActive(visible);
-        if (!visible || tagger == null || head == null || left == null || right == null) { pinned = false; return; }
+        bool showPointer = visible && !owner.DesktopMode;
+        if (pointer.activeSelf != showPointer) pointer.SetActive(showPointer);
+        if (!visible || tagger == null || head == null || left == null || right == null) { pinned = false; palmHand = null; fingerPress.Reset(); return; }
+        if (pressed != null && Time.unscaledTime >= releaseAt) { if (pressed.Image != null) pressed.Image.color = pressed.Normal; pressed = null; RefreshPanel(owner.View); }
+        if (!owner.DesktopMode) { FingerControls(head, left, right, opened); return; }
         Ray aimRay;
         bool select;
         if (owner.DesktopMode)
@@ -313,22 +321,8 @@ internal sealed class WorldPanel : IDisposable
             aimRay = desktopCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
             var mouse = Mouse.current.position.ReadValue();
             select = !Companions.PadBridge.DesktopCaptured && !AstraCompanions.DesktopPointer.Blocked(50, new Vector2(mouse.x, Screen.height - mouse.y)) && Application.isFocused && Mouse.current.leftButton.wasPressedThisFrame;
-            line.enabled = false;
         }
-        else
-        {
-            if (desktopPose) { root.transform.localScale = Vector3.one * .0005f; desktopPose = false; pinned = false; }
-            Transform hand = owner.Settings.Hand == PadHand.Left ? left : right;
-            if (!owner.Settings.PinToWorld || !pinned)
-            {
-                root.transform.position = hand.position + head.forward * .16f + Vector3.up * .16f;
-                root.transform.rotation = Quaternion.LookRotation(root.transform.position - head.position, Vector3.up);
-                pinned = owner.Settings.PinToWorld;
-            }
-            Transform aim = owner.Settings.Hand == PadHand.Left ? right : left;
-            aimRay = new Ray(aim.position, aim.forward); select = owner.Input.Select; line.enabled = true;
-        }
-        if (pressed != null && Time.unscaledTime >= releaseAt) { if (pressed.Image != null) pressed.Image.color = pressed.Normal; pressed = null; RefreshPanel(owner.View); }
+        else return;
         Vector3 origin = aimRay.origin, direction = aimRay.direction;
         var plane = new Plane(root.transform.forward, root.transform.position);
         bool hit = plane.Raycast(aimRay, out float distance) && distance is > 0 and < 3f;
@@ -341,8 +335,6 @@ internal sealed class WorldPanel : IDisposable
             float x = local.x - rect.xMin, y = rect.yMax - local.y;
             PointerOverPanel = rect.Contains(new Vector2(local.x, local.y)) || new Rect(rail.X - 2, rail.Y - 2, rail.Width + 4, rail.Height + 4).Contains(new Vector2(x, y));
         }
-        if (!owner.DesktopMode) line.enabled = PointerOverPanel;
-        line.SetPosition(0, origin); line.SetPosition(1, point);
         if (hit && owner.DesktopMode && owner.Edit.Length == 0 && Mouse.current != null)
         {
             Vector3 local = bodyViewport.InverseTransformPoint(point);
@@ -360,6 +352,44 @@ internal sealed class WorldPanel : IDisposable
             button.Press?.Invoke();
             pressed = button; button.Image!.color = button.Active; releaseAt = Time.unscaledTime + .16f;
         }
+    }
+    private void FingerControls(Transform head, Transform left, Transform right, bool opened)
+    {
+        Transform hand = owner.Settings.Hand == PadHand.Left ? left : right;
+        Transform finger = owner.Settings.Hand == PadHand.Left ? right : left;
+        if (opened || desktopPose || palmHand != hand)
+        {
+            Vector3 towardHead = head.position - hand.position; towardHead.y = 0;
+            Quaternion aligned = towardHead.sqrMagnitude > .0001f ? Quaternion.LookRotation(Vector3.Cross(towardHead.normalized, Vector3.up), Vector3.up) : hand.rotation;
+            palmRotation = Quaternion.Inverse(hand.rotation) * aligned * Quaternion.Euler(0, -90, 0);
+            palmOffset = new Vector3(0, .02f, 0) + palmRotation * Vector3.back * .072f;
+            palmHand = hand; pinned = false; desktopPose = false; fingerPress.Reset();
+        }
+        float scale = HandScale(hand);
+        if (!owner.Settings.PinToWorld || !pinned)
+        {
+            root.transform.localScale = Vector3.one * (.00065f * scale);
+            root.transform.SetPositionAndRotation(hand.TransformPoint(palmOffset), hand.rotation * palmRotation);
+            pinned = owner.Settings.PinToWorld;
+        }
+        float fingerScale = HandScale(finger);
+        pointer.transform.position = finger.TransformPoint(new Vector3(0, -.1f, 0));
+        pointer.transform.localScale = Vector3.one * (.012f * fingerScale);
+        var plane = new Plane(root.transform.forward, root.transform.position);
+        float depth = Mathf.Abs(plane.GetDistanceToPoint(pointer.transform.position));
+        var point = plane.ClosestPointOnPlane(pointer.transform.position);
+        var local = root.transform.InverseTransformPoint(point); var rect = root.GetComponent<RectTransform>().rect;
+        var rail = PortraitLayout.Sidebar;
+        PointerOverPanel = depth <= .025f * fingerScale && (rect.Contains(local) || new Rect(rail.X, rail.Y, rail.Width, rail.Height).Contains(new Vector2(local.x - rect.xMin, rect.yMax - local.y)));
+        var button = depth <= .01f * fingerScale ? Pick(point) : null;
+        if (!fingerPress.Tick(button != null ? button.GetInstanceID() : 0) || button == null || Time.unscaledTime < nextClick) return;
+        nextClick = Time.unscaledTime + .2f;
+        button.Press?.Invoke(); pressed = button; button.Image!.color = button.Active; releaseAt = Time.unscaledTime + .2f;
+    }
+    private static float HandScale(Transform hand)
+    {
+        float scale = Mathf.Abs(hand.lossyScale.x);
+        return float.IsNaN(scale) || float.IsInfinity(scale) ? 1 : Mathf.Clamp(scale, .1f, 10);
     }
     private PadTouch? Pick(Vector3 point)
     {

@@ -6,6 +6,13 @@ using Newtonsoft.Json;
 
 int checks = 0;
 void Check(bool valid, string name) { if (!valid) throw new Exception(name); checks++; }
+var finger = new FingerPressGate();
+Check(!finger.Tick(1), "Opening with finger already touching does not activate a button");
+Check(!finger.Tick(0) && finger.Tick(1), "Finger contact activates after leaving and returning");
+Check(!finger.Tick(1) && !finger.Tick(1), "Resting finger does not repeatedly press");
+Check(finger.Tick(2) && !finger.Tick(2), "Sliding to a different button activates it once");
+Check(!finger.Tick(0) && finger.Tick(1), "Fresh contact rearms");
+finger.Reset(); Check(!finger.Tick(1), "Hand changes and reopening require a fresh touch");
 
 var selection = new SelectionGate();
 Check(!selection.Tick(true, false) && !selection.Tick(true, false), "Opening with trigger held cannot select");

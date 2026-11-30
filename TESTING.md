@@ -1,5 +1,9 @@
 # ChudPad private beta checks
 
+Beta.3: verify Align to Palm once per opening, wrist rotation, both hands, fixed VR panel height, optional world pinning, and reopening after using desktop mode. Touch the buttons with the opposite-hand finger marker without pulling the trigger. A resting finger must not repeat presses or activate a new page until withdrawn. The finger/selection pointers must have no colliders. Player selection must still work on deliberate trigger/click input and stop displaying a ray when released. Check desktop clicks and ChudCast Menu View after this change.
+
+The reported room/map join-zone issue remains unconfirmed. Test ChudPad alone, before/after opening it and after explicit player selection. If joining stops, use Settings > Diagnostics > Check Join Zones and capture its read-only counts/block state. No blanket trigger-enabling or network-guard bypass is included.
+
 This beta has not been tested in-game. The automated checker/input/geometry/bridge checks do not validate native rendering or remote-player behavior.
 
 Hosted services: the signed production feed was verified and account/device approval was tested. Live tests passed profile roundtrips/conflicts, forbidden profile fields, host session defaults, invite reuse rejection, command idempotency/coalescing/acknowledgement, forbidden commands, closed/unknown session rejection and token revocation. Temporary records were cleaned up. Cross-account viewer/director tests require a second account; no claim of those tests is made.
