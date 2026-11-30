@@ -54,6 +54,17 @@ foreach (float height in new[] { 520f, 760f })
 }
 Check(DesktopPlacement.Scale(float.NaN, 1, 520) == .0005f && DesktopPlacement.Scale(.4f, float.PositiveInfinity, 520) == .0005f && DesktopPlacement.Scale(.4f, 1, float.NaN) == .0005f, "Invalid camera sizing uses finite fallback");
 
+foreach (float aspect in new[] { .75f, 1.333f, 1.778f, 2.333f })
+foreach (float height in new[] { 520f, 760f })
+{
+    float halfHeight = .8f * MathF.Tan(60f * .5f * MathF.PI / 180);
+    float fit = DesktopPlacement.Scale(halfHeight, aspect, height, true);
+    float x = DesktopPlacement.CenterX(halfHeight, aspect, fit);
+    float left = x - (PortraitLayout.Width / 2f + PortraitLayout.TabOutset) * fit;
+    float right = x + PortraitLayout.Width / 2f * fit;
+    Check(left > 0 && right <= halfHeight * aspect * .901f, "Split pad and dock stay in right pane: " + aspect + "/" + height);
+}
+
 bool Inside(PadBox box) => box.X >= 0 && box.Y >= 0 && box.Width > 0 && box.Height > 0 && box.X + box.Width <= PortraitLayout.Width && box.Y + box.Height <= PortraitLayout.Height;
 bool Overlap(PadBox a, PadBox b) => a.X < b.X + b.Width && a.X + a.Width > b.X && a.Y < b.Y + b.Height && a.Y + a.Height > b.Y;
 Check(PortraitLayout.Height > PortraitLayout.Width * 1.5f, "Pad has a portrait aspect ratio");

@@ -32,7 +32,7 @@ internal sealed partial class PadController : MonoBehaviour
     private WorldPanel? world;
     private ManualLogSource log = null!;
     private float nextRefresh, nextView, messageUntil;
-    private string message = "O / Y opens ChudPad", section = "", reportUser = "", reportRoom = "";
+    private string message = "O / X opens ChudPad", section = "", reportUser = "", reportRoom = "";
     private int listPage, evidence, reportReason, soundIndex, favoriteIndex, castSection;
     private int microphoneIndex;
     private int databaseEntry;
@@ -67,6 +67,7 @@ internal sealed partial class PadController : MonoBehaviour
         world = new(this);
         PadBridge.Press = ray => world?.DesktopPress(ray) == true;
         AstraCompanions.DesktopPointer.Register("ChudPad", 50, point => Visible && DesktopMode && (world?.ContainsScreenPoint(point) == true || DesktopPointerOverPanel()));
+        AstraCompanions.DesktopPanels.Register("ChudPad", () => Visible && DesktopMode && world?.Displayed == true);
         RefreshView();
     }
 
@@ -366,6 +367,7 @@ internal sealed partial class PadController : MonoBehaviour
 
     private void OnDestroy()
     {
+        AstraCompanions.DesktopPanels.Remove("ChudPad");
         AstraCompanions.DesktopPointer.Remove("ChudPad");
         AstraCompanions.DesktopCursor.Tick(false);
         cloud.Dispose(); PadBridge.Press = null; PadBridge.SetDesktopCapture(false);

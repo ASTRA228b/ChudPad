@@ -1,6 +1,6 @@
 # ChudPad
 
-Standalone Gorilla Tag utility pad by Astra. Version 0.0.1-beta.4. **Public beta: the new placement controls still need in-game testing.**
+Standalone Gorilla Tag utility pad by Astra. [Version 0.0.1 Final](https://github.com/ASTRA228b/ChudPad/releases/tag/v0.0.1). This release can still be buggy. Placement and input changes still need in-game verification.
 
 Companion camera: [ChudCast releases](https://github.com/ASTRA228b/ChudCast/releases).
 
@@ -15,7 +15,7 @@ Plugin GUID: `Astra.Mods.ChudPad`.
 Settings > Position adjusts the VR pad's side offset, height, distance, tilt, turn, roll and size. Use Adjust to choose a value, +/- to change it, and Fine Steps for small changes. Changes apply live and save automatically for each hand in `BepInEx/config/ChudPad/settings.json`; local profiles also include them. Recenter updates the palm alignment, while Reset This Hand restores that hand's palm-side defaults. Desktop placement is independent, so O can be used to reach these settings if the VR pad is out of reach.
 
 - **O** opens/closes the desktop pad in front of the desktop camera. Click buttons with the mouse.
-- **Y** opens/closes the left-hand VR pad. If the pad is moved to the right hand, use **B**.
+- **X** opens/closes the left-hand VR pad. If the pad is moved to the right hand, use **A**. ChudOS keeps Y.
 - The VR pad uses Align to Palm: it aligns when opened and then follows wrist rotation. Touch buttons with the opposite-hand finger pointer; no trigger is needed for menu buttons. Move the pointer away before touching again. Pin To World remains optional.
 - Player aiming is available whenever the pad is open. Point at a player with the opposite hand and pull its trigger, or point with the desktop mouse and left-click. The selection ray runs only while selecting, separate from the finger menu pointer. Their details open while the pad stays visible; on Checker, selection opens their evidence. No selector button, grip or RMB is required. Release the trigger/click after opening before selecting. Panel clicks cannot select players behind it.
 - Type with your keyboard in an input page or use the fixed VR keyboard. O can be typed normally while editing.
@@ -78,3 +78,5 @@ The available [Sakuraa Linux-port checker source](https://github.com/idiotthemod
 GPL-3.0-only. Not affiliated with Gorilla Tag or Another Axiom.
 
 Beta.3 join-zone investigation: menu/selection pointers are collider-free meshes, and idle selection rays are disabled. Settings > Diagnostics > Check Join Zones reads active join-zone counts, native join-block state and player collider state; it does not change them. The reported room/map join issue has not yet been reproduced or confirmed fixed in-game. No game trigger is forced on and no join restriction is bypassed.
+
+When both desktop menus are open, ChudOS fits on the left and ChudPad fits on the right with its icon dock. Close either menu to restore the other's standalone placement. Desktop keys remain H for ChudOS and O for ChudPad.

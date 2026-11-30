@@ -229,7 +229,7 @@ internal sealed partial class PadController
             view.Add("Reset Settings", "settings-reset"); view.Add("Cancel", "back"); return;
         }
         view.Text = Settings.Hand + " hand   |   " + (Settings.PinToWorld ? "Pinned in world" : "Follows hand") + "\nMarker alerts " + (Settings.AnnounceClients ? "on" : "off") + "   |   Presence " + (Settings.SharePresence ? "on" : "off") +
-                    "\nOpen: O / " + (Settings.Hand == PadHand.Left ? "Y" : "B");
+                    "\nOpen: O / " + (Settings.Hand == PadHand.Left ? "X" : "A");
         view.Add("Themes", "themes"); view.Add("Position", "position"); view.Add(Settings.PinToWorld ? "Unpin" : "Pin To World", "pin"); view.Add("Marker Notices", "announce");
         view.Add("Presence On / Off", "presence"); view.Add("Profiles", "profiles"); view.Add("Cloud Feed", "cloud"); view.Add("Diagnostics", "diagnostics");
     }

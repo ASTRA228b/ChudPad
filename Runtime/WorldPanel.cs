@@ -315,10 +315,12 @@ internal sealed class WorldPanel : IDisposable
             desktopCamera = DesktopCameraLib.Get();
             if (desktopCamera == null || Mouse.current == null) { root.SetActive(false); pointer.SetActive(false); return; }
             float halfHeight = desktopCamera.orthographic ? desktopCamera.orthographicSize : DesktopPlacement.Distance * Mathf.Tan(desktopCamera.fieldOfView * .5f * Mathf.Deg2Rad);
-            float fit = DesktopPlacement.Scale(halfHeight, desktopCamera.aspect, panelHeight);
+            bool beside = AstraCompanions.DesktopPanels.Visible("ChudOS");
+            float fit = DesktopPlacement.Scale(halfHeight, desktopCamera.aspect, panelHeight, beside);
+            float x = beside ? DesktopPlacement.CenterX(halfHeight, desktopCamera.aspect, fit) : DesktopPlacement.X;
             if (!Mathf.Approximately(root.transform.localScale.x, fit)) root.transform.localScale = Vector3.one * fit;
             desktopPose = true;
-            root.transform.SetPositionAndRotation(desktopCamera.transform.TransformPoint(new Vector3(DesktopPlacement.X, DesktopPlacement.Y, DesktopPlacement.Distance)), desktopCamera.transform.rotation);
+            root.transform.SetPositionAndRotation(desktopCamera.transform.TransformPoint(new Vector3(x, DesktopPlacement.Y, DesktopPlacement.Distance)), desktopCamera.transform.rotation);
             aimRay = desktopCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
             var mouse = Mouse.current.position.ReadValue();
             select = !Companions.PadBridge.DesktopCaptured && !AstraCompanions.DesktopPointer.Blocked(50, new Vector2(mouse.x, Screen.height - mouse.y)) && Application.isFocused && Mouse.current.leftButton.wasPressedThisFrame;

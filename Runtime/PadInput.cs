@@ -15,7 +15,7 @@ internal sealed class PadInput
     internal void Tick(PadHand hand, bool typing)
     {
         bool ready = ControllerInputPoller.instance != null;
-        bool held = ready && (hand == PadHand.Left ? InputLib.LeftControllerYButton : InputLib.RightControllerBButton);
+        bool held = ready && (hand == PadHand.Left ? InputLib.LeftControllerXButton : InputLib.RightControllerAButton);
         VrToggle = held && !wasOpen;
         DesktopToggle = !typing && Application.isFocused && Keyboard.current?.oKey.wasPressedThisFrame == true;
         wasOpen = held;
