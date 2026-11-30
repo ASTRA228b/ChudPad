@@ -192,6 +192,7 @@ internal sealed partial class PadController
 
     private void SettingsView(PadView view)
     {
+        if (section == "position") { PositionView(view); return; }
         if (section == "cloud-account")
         {
             view.Text = cloud.Status + (cloud.Code.Length == 0 ? "" : "\nCode: " + cloud.Code);
@@ -229,7 +230,7 @@ internal sealed partial class PadController
         }
         view.Text = Settings.Hand + " hand   |   " + (Settings.PinToWorld ? "Pinned in world" : "Follows hand") + "\nMarker alerts " + (Settings.AnnounceClients ? "on" : "off") + "   |   Presence " + (Settings.SharePresence ? "on" : "off") +
                     "\nOpen: O / " + (Settings.Hand == PadHand.Left ? "Y" : "B");
-        view.Add("Themes", "themes"); view.Add("Swap Hand", "hand"); view.Add(Settings.PinToWorld ? "Unpin" : "Pin To World", "pin"); view.Add("Marker Notices", "announce");
+        view.Add("Themes", "themes"); view.Add("Position", "position"); view.Add(Settings.PinToWorld ? "Unpin" : "Pin To World", "pin"); view.Add("Marker Notices", "announce");
         view.Add("Presence On / Off", "presence"); view.Add("Profiles", "profiles"); view.Add("Cloud Feed", "cloud"); view.Add("Diagnostics", "diagnostics");
     }
 }

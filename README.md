@@ -1,6 +1,6 @@
 # ChudPad
 
-Standalone Gorilla Tag utility pad by Astra. Version 0.0.1-beta.3. **Public beta: this build has not been tested in-game.**
+Standalone Gorilla Tag utility pad by Astra. Version 0.0.1-beta.4. **Public beta: the new placement controls still need in-game testing.**
 
 Companion camera: [ChudCast releases](https://github.com/ASTRA228b/ChudCast/releases).
 
@@ -11,6 +11,8 @@ The inspector/navigation flow was studied in LibrePad's player page and [WhoDis'
 Plugin GUID: `Astra.Mods.ChudPad`.
 
 ## Controls
+
+Settings > Position adjusts the VR pad's side offset, height, distance, tilt, turn, roll and size. Use Adjust to choose a value, +/- to change it, and Fine Steps for small changes. Changes apply live and save automatically for each hand in `BepInEx/config/ChudPad/settings.json`; local profiles also include them. Recenter updates the palm alignment, while Reset This Hand restores that hand's palm-side defaults. Desktop placement is independent, so O can be used to reach these settings if the VR pad is out of reach.
 
 - **O** opens/closes the desktop pad in front of the desktop camera. Click buttons with the mouse.
 - **Y** opens/closes the left-hand VR pad. If the pad is moved to the right hand, use **B**.

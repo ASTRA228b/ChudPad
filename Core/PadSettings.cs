@@ -17,6 +17,8 @@ public sealed class PadSettings
     public string Theme = "Midnight";
     public string MicrophoneName = "";
     public string DefinitionsUrl = "", DefinitionsPublicKey = "";
+    public PalmSettings LeftPlacement = new(), RightPlacement = new();
+    public PalmSettings CurrentPlacement() => Hand == PadHand.Left ? LeftPlacement : RightPlacement;
     public List<string> FavoriteRooms = new();
     public Dictionary<string, string> Notes = new();
     public HashSet<string> Bookmarks = new();
@@ -24,6 +26,7 @@ public sealed class PadSettings
     public void Normalize()
     {
         Schema = 1;
+        LeftPlacement ??= new(); RightPlacement ??= new(); LeftPlacement.Normalize(); RightPlacement.Normalize();
         if (!Enum.IsDefined(typeof(PadPage), LastPage)) LastPage = PadPage.Home;
         if (!Enum.IsDefined(typeof(PadHand), Hand)) Hand = PadHand.Left;
         if (!Enum.IsDefined(typeof(MicMode), MicrophoneMode)) MicrophoneMode = MicMode.Normal;

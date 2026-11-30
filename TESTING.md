@@ -2,6 +2,8 @@
 
 Beta.3: verify Align to Palm once per opening, wrist rotation, both hands, fixed VR panel height, optional world pinning, and reopening after using desktop mode. Touch the buttons with the opposite-hand finger marker without pulling the trigger. A resting finger must not repeat presses or activate a new page until withdrawn. The finger/selection pointers must have no colliders. Player selection must still work on deliberate trigger/click input and stop displaying a ray when released. Check desktop clicks and ChudCast Menu View after this change.
 
+Position calibration: check every coarse/fine axis, live updates, selected-hand-only reset, recentering, both-hand saved values, pinned adjustments and resizing without moving the near edge into the palm. Close/reopen and restart the game; the same values must reload. Check old/malformed settings and local profile save/load. Desktop opening and its recovery access to Position must stay usable even with extreme VR rotation/offset settings. Automated checks cover bounds and disk persistence, not headset placement.
+
 The reported room/map join-zone issue remains unconfirmed. Test ChudPad alone, before/after opening it and after explicit player selection. If joining stops, use Settings > Diagnostics > Check Join Zones and capture its read-only counts/block state. No blanket trigger-enabling or network-guard bypass is included.
 
 This beta has not been tested in-game. The automated checker/input/geometry/bridge checks do not validate native rendering or remote-player behavior.

@@ -244,6 +244,13 @@ internal sealed partial class PadController : MonoBehaviour
             case "cast-cloud": Application.OpenURL(AstraCompanions.CompanionCloud.Site + "/companions"); break;
             case "hand": Settings.Hand = Settings.Hand == PadHand.Left ? PadHand.Right : PadHand.Left; Settings.PinToWorld = false; GunLib.SetHand(Settings.Hand == PadHand.Right); Save(); break;
             case "pin": Settings.PinToWorld = !Settings.PinToWorld; Save(); break;
+            case "position": section = "position"; break;
+            case "position-axis": positionAxis = (PalmAxis)(((int)positionAxis + 1) % 7); break;
+            case "position-fine": finePosition = !finePosition; break;
+            case "position-up": AdjustPosition(1); break;
+            case "position-down": AdjustPosition(-1); break;
+            case "position-center": world?.ApplyPlacement(true); break;
+            case "position-reset": ResetPosition(); break;
             case "announce": Settings.AnnounceClients = !Settings.AnnounceClients; Save(); break;
             case "presence": Settings.SharePresence = !Settings.SharePresence; PublishPresence(); Save(); break;
             case "themes": section = "themes"; break;
@@ -347,6 +354,7 @@ internal sealed partial class PadController : MonoBehaviour
         profile.Normalize(); profile.Notes = Settings.Notes; profile.Bookmarks = Settings.Bookmarks; profile.FavoriteRooms = Settings.FavoriteRooms;
         profile.SharePresence = Settings.SharePresence; profile.CameraIntegration = Settings.CameraIntegration;
         Audio.Dispose(); Settings = profile; GunLib.SetHand(Settings.Hand == PadHand.Right); ApplyTheme(); Save(); Toast("Loaded profile " + profileName + ".");
+        world?.ApplyPlacement(true);
     }
     private string CheckSummary()
     {

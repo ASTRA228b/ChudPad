@@ -46,6 +46,7 @@ internal sealed class WorldPanel : IDisposable
     private readonly FingerPressGate fingerPress = new();
     private Transform? palmHand;
     private Quaternion palmRotation = Quaternion.identity;
+    private Quaternion palmBase = Quaternion.identity;
     private Vector3 palmOffset;
     private Material? pointerMaterial;
     private Texture2D? gradient;
@@ -361,14 +362,17 @@ internal sealed class WorldPanel : IDisposable
         {
             Vector3 towardHead = head.position - hand.position; towardHead.y = 0;
             Quaternion aligned = towardHead.sqrMagnitude > .0001f ? Quaternion.LookRotation(Vector3.Cross(towardHead.normalized, Vector3.up), Vector3.up) : hand.rotation;
-            palmRotation = Quaternion.Inverse(hand.rotation) * aligned * Quaternion.Euler(0, -90, 0);
-            palmOffset = new Vector3(0, .02f, 0) + palmRotation * Vector3.back * .072f;
+            palmBase = Quaternion.Inverse(hand.rotation) * aligned * Quaternion.Euler(0, -90, 0);
             palmHand = hand; pinned = false; desktopPose = false; fingerPress.Reset();
         }
         float scale = HandScale(hand);
+        var placement = owner.Settings.CurrentPlacement();
+        palmRotation = palmBase * Quaternion.Euler(placement.Pitch, placement.Yaw, placement.Roll);
+        float side = PalmPlacement.CenterX(owner.Settings.Hand, placement.Size) + (owner.Settings.Hand == PadHand.Left ? -placement.Side : placement.Side);
+        palmOffset = new Vector3(0, .02f, 0) + palmBase * new Vector3(side, placement.Height, -.072f - placement.Distance);
         if (!owner.Settings.PinToWorld || !pinned)
         {
-            root.transform.localScale = Vector3.one * (.00065f * scale);
+            root.transform.localScale = Vector3.one * (PalmPlacement.Scale * scale * placement.Size);
             root.transform.SetPositionAndRotation(hand.TransformPoint(palmOffset), hand.rotation * palmRotation);
             pinned = owner.Settings.PinToWorld;
         }
@@ -391,6 +395,7 @@ internal sealed class WorldPanel : IDisposable
         float scale = Mathf.Abs(hand.lossyScale.x);
         return float.IsNaN(scale) || float.IsInfinity(scale) ? 1 : Mathf.Clamp(scale, .1f, 10);
     }
+    internal void ApplyPlacement(bool align = false) { pinned = false; fingerPress.Reset(); if (align) palmHand = null; }
     private PadTouch? Pick(Vector3 point)
     {
         PadTouch? Find(IEnumerable<PadTouch> buttons)

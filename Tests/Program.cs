@@ -7,6 +7,25 @@ using Newtonsoft.Json;
 int checks = 0;
 void Check(bool valid, string name) { if (!valid) throw new Exception(name); checks++; }
 var finger = new FingerPressGate();
+var placementSettings = new PadSettings();
+placementSettings.LeftPlacement.Side = .06f; placementSettings.LeftPlacement.Roll = 15; placementSettings.LeftPlacement.Size = .8f;
+placementSettings.RightPlacement.Height = .04f;
+var savedPlacement = PadFiles.Parse<PadSettings>(PadFiles.Serialize(placementSettings))!; savedPlacement.Normalize();
+Check(savedPlacement.LeftPlacement.Side == .06f && savedPlacement.LeftPlacement.Roll == 15 && savedPlacement.LeftPlacement.Size == .8f && savedPlacement.RightPlacement.Height == .04f, "Per-hand placement survives settings serialization");
+savedPlacement.Hand = PadHand.Right; savedPlacement.CurrentPlacement().Adjust(PalmAxis.Height, 1, false);
+Check(Math.Abs(savedPlacement.RightPlacement.Height - .05f) < .00001f && savedPlacement.LeftPlacement.Side == .06f, "Placement adjustment affects only the selected hand");
+var oldPlacement = PadFiles.Parse<PadSettings>("{}")!; oldPlacement.Normalize();
+Check(oldPlacement.LeftPlacement.Size == 1 && oldPlacement.RightPlacement.Size == 1 && oldPlacement.LeftPlacement.Side == 0, "Older settings retain palm-side defaults");
+var nullPlacement = PadFiles.Parse<PadSettings>("{\"LeftPlacement\":null,\"RightPlacement\":null}")!; nullPlacement.Normalize();
+Check(nullPlacement.LeftPlacement.Size == 1 && nullPlacement.RightPlacement.Size == 1, "Null placement records recover safely");
+var invalidPlacement = new PalmSettings { Side = 99, Height = -99, Distance = -99, Pitch = 999, Yaw = float.NaN, Roll = float.PositiveInfinity, Size = float.NaN };
+invalidPlacement.Normalize();
+Check(invalidPlacement.Side == .4f && invalidPlacement.Height == -.4f && invalidPlacement.Distance == -.06f && invalidPlacement.Pitch == 90 && invalidPlacement.Yaw == 0 && invalidPlacement.Roll == 0 && invalidPlacement.Size == 1, "Placement bounds prevent invalid or non-finite poses");
+var finePlacement = new PalmSettings(); finePlacement.Adjust(PalmAxis.Side, 1, true); finePlacement.Adjust(PalmAxis.Yaw, -1, true); finePlacement.Adjust(PalmAxis.Size, -1, true);
+Check(finePlacement.Side == .0025f && finePlacement.Yaw == -1 && finePlacement.Size == .99f, "Fine position, rotation and scale steps remain useful");
+Check(Math.Abs(PalmPlacement.CenterX(PadHand.Left, .8f) + (PortraitLayout.Width / 2f + 2) * PalmPlacement.Scale * .8f + PalmPlacement.Gap) < .00001f, "Resizing keeps the nearest panel edge beside the palm");
+Check(Math.Abs(PalmPlacement.CenterX(PadHand.Left) + (PortraitLayout.Width / 2f + 2) * PalmPlacement.Scale + PalmPlacement.Gap) < .00001f, "Left-hand pad sits beside the palm with a clear gap");
+Check(Math.Abs(PalmPlacement.CenterX(PadHand.Right) - (PortraitLayout.Width / 2f + PortraitLayout.TabOutset + 2) * PalmPlacement.Scale - PalmPlacement.Gap) < .00001f, "Right-hand pad keeps the icon dock outside the palm");
 Check(!finger.Tick(1), "Opening with finger already touching does not activate a button");
 Check(!finger.Tick(0) && finger.Tick(1), "Finger contact activates after leaving and returning");
 Check(!finger.Tick(1) && !finger.Tick(1), "Resting finger does not repeatedly press");
@@ -154,6 +173,9 @@ using (RSA rsa = RSA.Create(2048))
 }
 
 PadFiles.Root = Path.Combine(Path.GetTempPath(), "ChudPad-checks-" + Guid.NewGuid().ToString("N"));
+PadFiles.Write("placement.json", placementSettings);
+var diskPlacement = PadFiles.Read<PadSettings>("placement.json")!; diskPlacement.Normalize();
+Check(diskPlacement.LeftPlacement.Roll == 15 && diskPlacement.LeftPlacement.Size == .8f && diskPlacement.RightPlacement.Height == .04f, "Saved per-hand calibration reloads from disk for another session");
 PadFiles.Write("settings.json", settings);
 Check(PadFiles.Read<PadSettings>("settings.json")!.Notes["player"].Length == 500, "Settings persistence");
 settings.Theme = "Rose"; PadFiles.Write("settings.json", settings);
