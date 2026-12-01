@@ -5,11 +5,11 @@ using ChudPad.Runtime;
 
 namespace ChudPad;
 
-[BepInPlugin(Id, "ChudPad", "0.0.1")]
+[BepInPlugin(Id, "ChudPad", "0.0.2")]
 public sealed class Plugin : BaseUnityPlugin
 {
     public const string Id = "Astra.Mods.ChudPad";
-    internal const string Build = "0.0.1";
+    internal const string Build = "0.0.2-beta.1";
     private PadController? pad;
 
     private void Awake()

@@ -32,7 +32,7 @@ internal sealed partial class PadController : MonoBehaviour
     private WorldPanel? world;
     private ManualLogSource log = null!;
     private float nextRefresh, nextView, messageUntil;
-    private string message = "O / X opens ChudPad", section = "", reportUser = "", reportRoom = "";
+    private string message = "O opens ChudPad", section = "", reportUser = "", reportRoom = "";
     private int listPage, evidence, reportReason, soundIndex, favoriteIndex, castSection;
     private int microphoneIndex;
     private int databaseEntry;
@@ -59,6 +59,8 @@ internal sealed partial class PadController : MonoBehaviour
         try { Settings = PadFiles.Read<PadSettings>("settings.json") ?? new(); Settings.Normalize(); }
         catch { Settings = new(); log.LogWarning("Settings could not be read; using defaults."); }
         try { custom = PadFiles.Read<PadTheme>("theme.json"); if (custom?.Valid() != true) custom = null; } catch { custom = null; }
+        Input.Initialize();
+        AstraCompanions.WandButtons.Set("ChudPad", Settings.WandMode);
         ApplyTheme();
         Page = Settings.LastPage;
         Feed.Load(Settings);
@@ -81,7 +83,7 @@ internal sealed partial class PadController : MonoBehaviour
             world = new(this);
             world.RefreshPanel(View);
         }
-        Input.Tick(Settings.Hand, Edit.Length > 0);
+        Input.Tick(Settings, Edit.Length > 0);
         if (Input.DesktopToggle) SwitchPad(true);
         if (Input.VrToggle) SwitchPad(false);
         HandleTyping();
@@ -133,7 +135,7 @@ internal sealed partial class PadController : MonoBehaviour
 
     private void Save()
     {
-        try { Settings.Normalize(); PadFiles.Write("settings.json", Settings); }
+        try { Settings.Normalize(); AstraCompanions.WandButtons.Set("ChudPad", Settings.WandMode); PadFiles.Write("settings.json", Settings); }
         catch (Exception ex) { Toast("Settings could not be saved."); log.LogDebug(ex.GetType().Name); }
     }
 
@@ -245,6 +247,11 @@ internal sealed partial class PadController : MonoBehaviour
             case "cast-cloud": Application.OpenURL(AstraCompanions.CompanionCloud.Site + "/companions"); break;
             case "hand": Settings.Hand = Settings.Hand == PadHand.Left ? PadHand.Right : PadHand.Left; Settings.PinToWorld = false; GunLib.SetHand(Settings.Hand == PadHand.Right); Save(); break;
             case "pin": Settings.PinToWorld = !Settings.PinToWorld; Save(); break;
+            case "input": section = "input"; break;
+            case "input-wand": Settings.WandMode = !Settings.WandMode; Save(); break;
+            case "input-vr": Settings.VrOpening = !Settings.VrOpening; Save(); break;
+            case "input-talk": Settings.TalkInput = (TalkButton)(((int)Settings.TalkInput + 1) % 3); Save(); break;
+            case "input-more": section = "input-more"; break;
             case "position": section = "position"; break;
             case "position-axis": positionAxis = (PalmAxis)(((int)positionAxis + 1) % 7); break;
             case "position-fine": finePosition = !finePosition; break;
@@ -367,6 +374,8 @@ internal sealed partial class PadController : MonoBehaviour
 
     private void OnDestroy()
     {
+        Input.Dispose();
+        AstraCompanions.WandButtons.Remove("ChudPad");
         AstraCompanions.DesktopPanels.Remove("ChudPad");
         AstraCompanions.DesktopPointer.Remove("ChudPad");
         AstraCompanions.DesktopCursor.Tick(false);

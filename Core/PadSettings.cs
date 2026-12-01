@@ -5,6 +5,7 @@ namespace ChudPad.Core;
 public enum PadPage { Home, Lobby, Players, Checker, Audio, Media, Cast, Settings }
 public enum PadHand { Left, Right }
 public enum MicMode { Normal, PushToTalk, PushToMute }
+public enum TalkButton { Auto, OppositeGrip, KeyboardOnly }
 
 public sealed class PadSettings
 {
@@ -12,6 +13,9 @@ public sealed class PadSettings
     public PadPage LastPage;
     public PadHand Hand;
     public bool PinToWorld, AnnounceClients, SharePresence, CameraIntegration;
+    public bool WandMode;
+    public bool VrOpening = true;
+    public TalkButton TalkInput;
     public MicMode MicrophoneMode;
     public float VoiceVolume = 1f, OtherVoiceVolume = .3f, SoundVolume = .35f;
     public string Theme = "Midnight";
@@ -26,6 +30,7 @@ public sealed class PadSettings
     public void Normalize()
     {
         Schema = 1;
+        if (!Enum.IsDefined(typeof(TalkButton), TalkInput)) TalkInput = TalkButton.Auto;
         LeftPlacement ??= new(); RightPlacement ??= new(); LeftPlacement.Normalize(); RightPlacement.Normalize();
         if (!Enum.IsDefined(typeof(PadPage), LastPage)) LastPage = PadPage.Home;
         if (!Enum.IsDefined(typeof(PadHand), Hand)) Hand = PadHand.Left;

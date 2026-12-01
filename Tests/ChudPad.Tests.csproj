@@ -8,6 +8,7 @@
     <Managed>C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\Gorilla Tag_Data\Managed</Managed>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Libraries\WandButtons.cs" Link="WandButtons.cs" />
     <Compile Include="..\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
     <Compile Include="..\Companions\CastBridge.cs" Link="CastBridge.cs" />
     <Reference Include="$(Managed)\Newtonsoft.Json.dll" Private="true" />

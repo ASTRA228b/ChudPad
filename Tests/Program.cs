@@ -4,7 +4,7 @@ using ChudPad.Core;
 using ChudPad.Companions;
 using Newtonsoft.Json;
 
-int checks = 0;
+int checks = WandChecks.Run();
 void Check(bool valid, string name) { if (!valid) throw new Exception(name); checks++; }
 var finger = new FingerPressGate();
 var placementSettings = new PadSettings();
@@ -50,7 +50,7 @@ foreach (float height in new[] { 520f, 760f })
 {
     float halfHeight = .8f * MathF.Tan(60f * .5f * MathF.PI / 180);
     float fit = DesktopPlacement.Scale(halfHeight, aspect, height);
-    Check(fit > 0 && fit <= .00065f && Math.Abs(DesktopPlacement.X) + fit * (PortraitLayout.Width / 2 + PortraitLayout.TabOutset) <= halfHeight * aspect * .901f && Math.Abs(DesktopPlacement.Y) + fit * height / 2 <= halfHeight * .901f, "Desktop panel and dock fit viewport: " + aspect + "/" + height);
+    Check(fit > 0 && Math.Abs(DesktopPlacement.X) + fit * (PortraitLayout.Width / 2 + PortraitLayout.TabOutset) <= halfHeight * aspect * .901f && Math.Abs(DesktopPlacement.Y) + fit * height / 2 <= halfHeight * .901f, "Desktop panel and dock fit viewport: " + aspect + "/" + height);
 }
 Check(DesktopPlacement.Scale(float.NaN, 1, 520) == .0005f && DesktopPlacement.Scale(.4f, float.PositiveInfinity, 520) == .0005f && DesktopPlacement.Scale(.4f, 1, float.NaN) == .0005f, "Invalid camera sizing uses finite fallback");
 
@@ -63,6 +63,15 @@ foreach (float height in new[] { 520f, 760f })
     float left = x - (PortraitLayout.Width / 2f + PortraitLayout.TabOutset) * fit;
     float right = x + PortraitLayout.Width / 2f * fit;
     Check(left > 0 && right <= halfHeight * aspect * .901f, "Split pad and dock stay in right pane: " + aspect + "/" + height);
+}
+
+float desktopHalfHeight = .8f * MathF.Tan(60f * .5f * MathF.PI / 180);
+foreach (float height in new[] { 520f, 760f })
+{
+    float fit = DesktopPlacement.Scale(desktopHalfHeight, 16f / 9, height, true);
+    Check(fit > .00065f && fit * height >= desktopHalfHeight * 1.2f, "Desktop pad uses available pane instead of VR scale cap");
+    float resized = DesktopPlacement.Scale(desktopHalfHeight * 2, 16f / 9, height, true);
+    Check(Math.Abs(resized * height / (4 * desktopHalfHeight) - fit * height / (2 * desktopHalfHeight)) < .025f, "Desktop panel keeps screen coverage when camera projection changes");
 }
 
 bool Inside(PadBox box) => box.X >= 0 && box.Y >= 0 && box.Width > 0 && box.Height > 0 && box.X + box.Width <= PortraitLayout.Width && box.Y + box.Height <= PortraitLayout.Height;

@@ -9,8 +9,8 @@ public static class DesktopPlacement
     public static float Scale(float halfHeight, float aspect, float panelHeight, bool beside = false)
     {
         if (float.IsNaN(halfHeight) || float.IsInfinity(halfHeight) || halfHeight <= 0 || float.IsNaN(aspect) || float.IsInfinity(aspect) || aspect <= 0 || float.IsNaN(panelHeight) || float.IsInfinity(panelHeight) || panelHeight <= 0) return .0005f;
-        double horizontal = Math.Max(.01, beside ? halfHeight * aspect * .425 : halfHeight * aspect * .9 - Math.Abs(X)) / (PortraitLayout.Width / 2.0 + PortraitLayout.TabOutset);
+        double horizontal = Math.Max(.01, beside ? halfHeight * aspect * .425 : halfHeight * aspect * .9 - Math.Abs(X)) / (PortraitLayout.Width / 2.0 + PortraitLayout.TabOutset / (beside ? 2.0 : 1.0));
         double vertical = Math.Max(.01, halfHeight * .9 - Math.Abs(Y)) / (panelHeight / 2.0);
-        return (float)Math.Min(.00065, Math.Min(horizontal, vertical));
+        return (float)Math.Min(horizontal, vertical);
     }
 }

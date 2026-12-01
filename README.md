@@ -1,6 +1,6 @@
 # ChudPad
 
-Standalone Gorilla Tag utility pad by Astra. [Version 0.0.1 Final](https://github.com/ASTRA228b/ChudPad/releases/tag/v0.0.1). This release can still be buggy. Placement and input changes still need in-game verification.
+Standalone Gorilla Tag utility pad by Astra. [Version 0.0.2 Beta.1](https://github.com/ASTRA228b/ChudPad/releases/tag/v0.0.2-beta.1). This release can still be buggy. Placement and input changes still need in-game verification.
 
 Companion camera: [ChudCast releases](https://github.com/ASTRA228b/ChudCast/releases).
 
@@ -80,3 +80,7 @@ GPL-3.0-only. Not affiliated with Gorilla Tag or Another Axiom.
 Beta.3 join-zone investigation: menu/selection pointers are collider-free meshes, and idle selection rays are disabled. Settings > Diagnostics > Check Join Zones reads active join-zone counts, native join-block state and player collider state; it does not change them. The reported room/map join issue has not yet been reproduced or confirmed fixed in-game. No game trigger is forced on and no join restriction is bypassed.
 
 When both desktop menus are open, ChudOS fits on the left and ChudPad fits on the right with its icon dock. Close either menu to restore the other's standalone placement. Desktop keys remain H for ChudOS and O for ChudPad.
+
+Wand compatibility: enable HTC Wand Mode in ChudOS Settings > Input or ChudPad Settings > Input. While either loaded companion enables it, the left face button opens ChudOS and the right face button opens ChudPad, independent of pad hand. Release the button after changing modes or reconnecting. Each mod saves its own switch automatically.
+
+Settings > Input also disables VR opening for ChudPad only; O still works on desktop. Talk Input offers Auto, OppositeGrip and KeyboardOnly. Auto uses the opposite-hand grip in Wand Mode and the existing opposite-hand primary button otherwise. V remains available for microphone push-to-talk/mute. These input preferences stay local when using cloud profiles. Marker Notices, Presence and Diagnostics are under Settings > More.

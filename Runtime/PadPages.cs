@@ -193,6 +193,23 @@ internal sealed partial class PadController
     private void SettingsView(PadView view)
     {
         if (section == "position") { PositionView(view); return; }
+        if (section == "input")
+        {
+            bool wand = AstraCompanions.WandButtons.Enabled;
+            view.Text = "Open: O / " + (Settings.VrOpening ? ControllerBindings.OpenName(Settings.Hand, wand) : "VR disabled") +
+                (wand ? "\nWand: left ChudOS / right ChudPad" : "") +
+                (wand && !Settings.WandMode ? "\nEnabled by ChudOS" : "") +
+                (Settings.TalkInput == TalkButton.Auto ? "\nAuto talk: " + (wand ? "opposite grip" : "opposite primary") : "") + "\nV always works for push-to-talk.";
+            view.Add("HTC Wand Mode [" + (Settings.WandMode ? "ON" : "OFF") + "]", "input-wand");
+            view.Add("VR Opening [" + (Settings.VrOpening ? "ON" : "OFF") + "]", "input-vr");
+            view.Add("Talk Input: " + Settings.TalkInput, "input-talk"); view.Add("Back", "back"); return;
+        }
+        if (section == "input-more")
+        {
+            view.Text = "More settings";
+            view.Add("Marker Notices", "announce"); view.Add("Presence On / Off", "presence");
+            view.Add("Diagnostics", "diagnostics"); view.Add("Back", "back"); return;
+        }
         if (section == "cloud-account")
         {
             view.Text = cloud.Status + (cloud.Code.Length == 0 ? "" : "\nCode: " + cloud.Code);
@@ -229,8 +246,8 @@ internal sealed partial class PadController
             view.Add("Reset Settings", "settings-reset"); view.Add("Cancel", "back"); return;
         }
         view.Text = Settings.Hand + " hand   |   " + (Settings.PinToWorld ? "Pinned in world" : "Follows hand") + "\nMarker alerts " + (Settings.AnnounceClients ? "on" : "off") + "   |   Presence " + (Settings.SharePresence ? "on" : "off") +
-                    "\nOpen: O / " + (Settings.Hand == PadHand.Left ? "X" : "A");
-        view.Add("Themes", "themes"); view.Add("Position", "position"); view.Add(Settings.PinToWorld ? "Unpin" : "Pin To World", "pin"); view.Add("Marker Notices", "announce");
-        view.Add("Presence On / Off", "presence"); view.Add("Profiles", "profiles"); view.Add("Cloud Feed", "cloud"); view.Add("Diagnostics", "diagnostics");
+                    "\nOpen: O / " + (Settings.VrOpening ? ControllerBindings.OpenName(Settings.Hand, AstraCompanions.WandButtons.Enabled) : "VR disabled");
+        view.Add("Themes", "themes"); view.Add("Position", "position"); view.Add(Settings.PinToWorld ? "Unpin" : "Pin To World", "pin"); view.Add("Input", "input");
+        view.Add("Profiles", "profiles"); view.Add("Cloud Feed", "cloud"); view.Add("More", "input-more");
     }
 }
