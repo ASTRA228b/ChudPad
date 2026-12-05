@@ -1,6 +1,6 @@
 # ChudPad
 
-Standalone Gorilla Tag utility pad by Astra. [Version 0.0.2 Beta.1](https://github.com/ASTRA228b/ChudPad/releases/tag/v0.0.2-beta.1). This release can still be buggy. Placement and input changes still need in-game verification.
+Standalone Gorilla Tag utility pad by Astra. [Version 0.0.2 Beta.2](https://github.com/ASTRA228b/ChudPad/releases/tag/v0.0.2-beta.2). This release can still be buggy. Placement and input changes still need in-game verification.
 
 Companion camera: [ChudCast releases](https://github.com/ASTRA228b/ChudCast/releases).
 
@@ -9,6 +9,15 @@ The interface has two separate panels: a framed icon/navigation dock on the left
 The inspector/navigation flow was studied in LibrePad's player page and [WhoDis's tab/player interface](https://github.com/ShibaGT/WhoDis/blob/main/WhoDis/Plugin.cs), with [GorillaInfoWatch's screen descriptions](https://github.com/developer9998/GorillaInfoWatch/blob/main/README.md) as an additional reference. The portrait layout is ChudPad's own implementation; no UI bundle or external image downloading was added.
 
 Plugin GUID: `Astra.Mods.ChudPad`.
+
+## Beta.2 changes
+
+- Position, rotation and size adjustments have wider limits. Per-hand calibration still saves automatically.
+- The right-hand panel’s default placement moves to the other, inward side of the palm.
+- Opening or recentering aligns the controls toward your head, including vertical alignment, before following the wrist.
+- A high-contrast finger-contact marker appears over the menu near its surface, including the icon dock. Actual touch detection still uses the finger position.
+
+Existing calibration stays saved. To try the new default, use Settings > Position > Reset This Hand; Recenter realigns the panel. This beta can still be buggy, and the new placement/pointer rendering needs in-game testing.
 
 ## Controls
 

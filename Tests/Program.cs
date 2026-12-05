@@ -20,12 +20,30 @@ var nullPlacement = PadFiles.Parse<PadSettings>("{\"LeftPlacement\":null,\"Right
 Check(nullPlacement.LeftPlacement.Size == 1 && nullPlacement.RightPlacement.Size == 1, "Null placement records recover safely");
 var invalidPlacement = new PalmSettings { Side = 99, Height = -99, Distance = -99, Pitch = 999, Yaw = float.NaN, Roll = float.PositiveInfinity, Size = float.NaN };
 invalidPlacement.Normalize();
-Check(invalidPlacement.Side == .4f && invalidPlacement.Height == -.4f && invalidPlacement.Distance == -.06f && invalidPlacement.Pitch == 90 && invalidPlacement.Yaw == 0 && invalidPlacement.Roll == 0 && invalidPlacement.Size == 1, "Placement bounds prevent invalid or non-finite poses");
+Check(invalidPlacement.Side == 99 && invalidPlacement.Height == -99 && invalidPlacement.Distance == -99 && invalidPlacement.Pitch == 999 && invalidPlacement.Yaw == 0 && invalidPlacement.Roll == 0 && invalidPlacement.Size == 1, "Wide placement values survive normalization while invalid values recover");
+var widePlacement = new PalmSettings { Side = float.MaxValue, Height = -float.MaxValue, Distance = -1000, Pitch = 7205, Yaw = -7205, Size = 50 };
+widePlacement.Normalize();
+Check(widePlacement.Side == PalmSettings.Maximum && widePlacement.Height == -PalmSettings.Maximum && widePlacement.Distance == -1000 && widePlacement.Size == 50, "Position and scale support the expanded finite range");
+Check(PalmSettings.Angle(widePlacement.Pitch) == 5 && PalmSettings.Angle(widePlacement.Yaw) == -5 && PalmSettings.Angle(float.PositiveInfinity) == 0, "Large saved rotations produce bounded rendering angles");
+var wideReloaded = PadFiles.Parse<PadSettings>(PadFiles.Serialize(new PadSettings { LeftPlacement = widePlacement }))!;
+wideReloaded.Normalize();
+Check(wideReloaded.LeftPlacement.Side == PalmSettings.Maximum && wideReloaded.LeftPlacement.Distance == -1000 && wideReloaded.LeftPlacement.Size == 50, "Wide placement values survive session serialization");
+var minimumSize = new PalmSettings { Size = -1 }; minimumSize.Normalize();
+Check(minimumSize.Size == .01f, "Very small pad sizes remain positive and invertible");
 var finePlacement = new PalmSettings(); finePlacement.Adjust(PalmAxis.Side, 1, true); finePlacement.Adjust(PalmAxis.Yaw, -1, true); finePlacement.Adjust(PalmAxis.Size, -1, true);
 Check(finePlacement.Side == .0025f && finePlacement.Yaw == -1 && finePlacement.Size == .99f, "Fine position, rotation and scale steps remain useful");
 Check(Math.Abs(PalmPlacement.CenterX(PadHand.Left, .8f) + (PortraitLayout.Width / 2f + 2) * PalmPlacement.Scale * .8f + PalmPlacement.Gap) < .00001f, "Resizing keeps the nearest panel edge beside the palm");
 Check(Math.Abs(PalmPlacement.CenterX(PadHand.Left) + (PortraitLayout.Width / 2f + 2) * PalmPlacement.Scale + PalmPlacement.Gap) < .00001f, "Left-hand pad sits beside the palm with a clear gap");
-Check(Math.Abs(PalmPlacement.CenterX(PadHand.Right) - (PortraitLayout.Width / 2f + PortraitLayout.TabOutset + 2) * PalmPlacement.Scale - PalmPlacement.Gap) < .00001f, "Right-hand pad keeps the icon dock outside the palm");
+Check(Math.Abs(PalmPlacement.CenterX(PadHand.Right) + (PortraitLayout.Width / 2f + 2) * PalmPlacement.Scale + PalmPlacement.Gap) < .00001f, "Right-hand panel opens on the opposite, inward side of the palm");
+foreach (float size in new[] { .01f, .5f, 1f, 2f, 50f })
+{
+    float rightEdge = PalmPlacement.CenterX(PadHand.Right, size) + (PortraitLayout.Width / 2f + 2) * PalmPlacement.Scale * size;
+    Check(rightEdge <= -PalmPlacement.Gap + .0001f, "Right-hand panel frame stays clear of the palm at size " + size);
+}
+Check(PalmPlacement.OffsetX(PadHand.Right, 1, .1f) < PalmPlacement.CenterX(PadHand.Right), "Positive Side moves the right panel farther along its new side");
+Check(PalmPlacement.ShowContact(.029f, 1, true) && PalmPlacement.ShowContact(-.029f, 1, true), "Contact marker appears near either face of the panel");
+Check(!PalmPlacement.ShowContact(.031f, 1, true) && !PalmPlacement.ShowContact(.001f, 1, false), "Contact marker stays hidden far from the panel or outside its bounds");
+Check(PalmPlacement.ShowContact(.05f, 2, true) && !PalmPlacement.ShowContact(float.NaN, 1, true) && !PalmPlacement.ShowContact(0, float.PositiveInfinity, true), "Pointer proximity scales with the hand and rejects invalid geometry");
 Check(!finger.Tick(1), "Opening with finger already touching does not activate a button");
 Check(!finger.Tick(0) && finger.Tick(1), "Finger contact activates after leaving and returning");
 Check(!finger.Tick(1) && !finger.Tick(1), "Resting finger does not repeatedly press");

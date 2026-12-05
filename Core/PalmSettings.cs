@@ -6,13 +6,15 @@ public enum PalmAxis { Side, Height, Distance, Pitch, Yaw, Roll, Size }
 
 public sealed class PalmSettings
 {
+    public const float Maximum = int.MaxValue;
     public float Side, Height, Distance, Pitch, Yaw, Roll;
     public float Size = 1;
     public void Normalize()
     {
-        Side = Limit(Side, -.15f, .4f); Height = Limit(Height, -.4f, .4f); Distance = Limit(Distance, -.06f, .4f);
-        Pitch = Limit(Pitch, -90, 90); Yaw = Limit(Yaw, -90, 90); Roll = Limit(Roll, -90, 90); Size = Limit(Size, .5f, 1.5f, 1);
+        Side = Limit(Side, -Maximum, Maximum); Height = Limit(Height, -Maximum, Maximum); Distance = Limit(Distance, -Maximum, Maximum);
+        Pitch = Limit(Pitch, -Maximum, Maximum); Yaw = Limit(Yaw, -Maximum, Maximum); Roll = Limit(Roll, -Maximum, Maximum); Size = Limit(Size, .01f, Maximum, 1);
     }
+    public static float Angle(float value) => float.IsNaN(value) || float.IsInfinity(value) ? 0 : value % 360f;
     public float Value(PalmAxis axis) => axis switch { PalmAxis.Side => Side, PalmAxis.Height => Height, PalmAxis.Distance => Distance, PalmAxis.Pitch => Pitch, PalmAxis.Yaw => Yaw, PalmAxis.Roll => Roll, _ => Size };
     public void Adjust(PalmAxis axis, int direction, bool fine)
     {
